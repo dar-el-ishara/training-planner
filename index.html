@@ -1,5 +1,5 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1565c0"><title>SPORTS TRAINING PLANNER &amp; PERIODIZATION PRO</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><style>:root{--bg:#f4f6f8;--c:#fff;--t:#1d2733;--m:#66727f;--p:#1565c0;--b:#dfe5ea;--ok:#0d47a1;--bad:#c62828}
-body.dark{--bg:#10161c;--c:#19222b;--t:#e8eef3;--m:#9aa8b5;--p:#64a8ff;--b:#2a3642;--ok:#90caf9}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1020"><title>SPORTS TRAINING PLANNER &amp; PERIODIZATION PRO</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><style>:root{--bg:#0f1626;--c:#18233a;--t:#eef1f7;--m:#9fb0c8;--p:#ffa726;--b:#2a3a57;--ok:#64b5f6;--bad:#ef5350;--h:#ef5350;--btn:#e65100}
+body.dark{--bg:#0f1626}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif}
 header{position:sticky;top:0;z-index:20;background:var(--p);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px}
@@ -33,6 +33,20 @@ dialog{border:0;border-radius:14px;padding:0;max-width:94vw;width:480px;backgrou
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}#toast.show{opacity:1}
 .flagcard{border-color:#f9a825}.onlyprint{display:none}a{color:var(--p)}details summary{cursor:pointer;color:var(--p)}
 @media print{header,#menu,.noprint,.btn,#toast{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #bbb;break-inside:avoid}.onlyprint{display:block;white-space:pre-wrap}}
+
+header{background:#0a1020!important;border-bottom:2px solid var(--btn)}header h1{color:var(--h)}header select{background:var(--c);color:var(--t);border:1px solid var(--b)}
+#mbtn{color:var(--p)}
+.card h2,.card h3,main h2,main h3{color:var(--h)}
+#nav a.on{background:var(--btn);color:#fff}
+.btn{background:var(--btn)!important;color:#fff}.btn.ghost{background:transparent!important;color:var(--p);border:1px solid var(--p)}.btn.danger{background:#b71c1c!important}
+.msg.u{background:var(--btn)}
+.note{background:rgba(255,167,38,.1);border-color:var(--p)}.note.ok{background:rgba(100,181,246,.1)}.note.bad{background:rgba(239,83,80,.12)}
+.chip{background:rgba(255,167,38,.15)}
+.ev.t{background:#1e5aa8}.ev.m{background:#c62828}
+.tlm i{background:#fff}
+.tile{display:flex;gap:10px;align-items:center}.tile svg{flex:0 0 34px;width:34px;height:34px;stroke:var(--p);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile div{min-width:0}.tile b{color:var(--t)}
+.card.warn,.flagcard{background:rgba(255,167,38,.1)}
+@media print{body{background:#fff;color:#000}.card h2,.card h3{color:#b71c1c}}
 </style></head><body>
 <header><button id="mbtn" aria-label="القائمة">☰</button><h1 id="title">SPORTS TRAINING PLANNER</h1><select id="tsel" aria-label="الفريق النشط"></select></header>
 <div id="menu"><nav id="nav"></nav></div><main id="main"></main><dialog id="dlg"></dialog><div id="toast"></div>
@@ -385,6 +399,25 @@ window.addEventListener("hashchange", go);
 function rerender() { const y = window.scrollY; $("#main").innerHTML = ROUTES[route][1](); if (typeof afterRender[route] === "function") afterRender[route](); window.scrollTo(0, y); }
 
 /* ---------- Home ---------- */
+const ICONS = {
+ academy:'<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/>',
+ annual:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ meso:'<path d="M3 18h4v-5h4v-4h4V6h6"/>',
+ micro:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M13 4v16M18 4v16"/>',
+ session:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/>',
+ library:'<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
+ load:'<path d="M3 20h18"/><rect x="5" y="11" width="3.5" height="9"/><rect x="10.5" y="6" width="3.5" height="14"/><rect x="16" y="14" width="3.5" height="6"/>',
+ players:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c3 0 5 2 5 5"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/>',
+ sim:'<path d="M5 3v18M5 4h11l-2 4 2 4H5"/>',
+ reports:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+ assistant:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ football:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 3v5M20 9.5l-4.5 1M17.5 19l-3.3-4.5M6.5 19l3.3-4.5M4 9.5l4.500 1"/>',
+ youth:'<path d="M12 21V11"/><path d="M12 11C12 7 9 5 5 5c0 4 2 6 7 6zM12 13c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
+ refs:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/>'
+};
+const ico = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
+
 function vHome() {
   const t = team(); const nm = tmatches().filter(m => m.date >= today())[0];
   const cards = [["academy", "الأكاديمية التعليمية", "4 مستويات ودروس واختبارات"], ["annual", "الخطة السنوية", "موسم كامل وكتل قابلة للتعديل"], ["meso", "الدورة المتوسطة", "تصميم عدة أسابيع"], ["micro", "الدورة الصغرى", "الأسبوع التدريبي ونماذجه"], ["session", "مصمم الوحدة", "بناء الحصة بحساب الزمن"], ["library", "مكتبة التمارين", "تمارين قابلة للإضافة للوحدات"], ["load", "إدارة الأحمال", "Session RPE ومخططات"], ["players", "متابعة اللاعبين", "حضور وتعب ونوم وألم"], ["calendar", "تقويم المباريات", "مباريات وراحة وسفر"], ["sim", "المحاكي", "7 حالات عملية"], ["reports", "التقارير", "PDF و CSV"], ["assistant", "مساعد التخطيط", "قاعدة معرفة وأدوات محلية"], ["football", "تخطيط كرة القدم", "مكونات وحدات نموذجية"], ["youth", "البراعم والناشئين", "قوالب حسب المرحلة"], ["refs", "المراجع", "مصادر موثقة وتاريخ المراجعة"]];
@@ -393,7 +426,7 @@ function vHome() {
   <div class="card"><b>${t ? esc(t.name) : "بدون فريق"}</b>${t ? ` <span class="muted">(${esc(t.age || "")})</span>` : ""}
    <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div><div><b>${done}/${totalL}</b>دروس</div></div>
    ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (بعد ${diffD(today(), nm.date)} يوم)</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
-  <div class="grid">${cards.map(c => `<a class="tile" href="#${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></a>`).join("")}</div>`;
+  <div class="grid">${cards.map(c => `<a class="tile" href="#${c[0]}">${ico(c[0])}<div><b>${c[1]}</b><span>${c[2]}</span></div></a>`).join("")}</div>`;
 }
 
 /* ---------- Teams / players ---------- */
@@ -762,16 +795,15 @@ function vRefs() {
 
 /* ---------- Settings ---------- */
 function vSettings() {
-  return `<div class="card"><label class="chk"><input type="checkbox" id="dark" ${S.settings.dark ? "checked" : ""}> الوضع الليلي</label></div>
+  return `<div class="card muted small">التصميم الليلي ثابت (خلفية داكنة).</div>
   <div class="card"><h3>النسخ الاحتياطي</h3><div class="row wrap"><button class="btn" data-act="exportAll">تصدير نسخة JSON</button><label class="btn ghost">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="muted small">البيانات محفوظة على جهازك فقط (التخزين المحلي). امسح بيانات المتصفح أو التطبيق يحذفها، لذلك صدّر نسخة بانتظام.</div></div>
   <div class="card"><button class="btn danger" data-act="wipe">حذف كل البيانات</button></div>
-  <div class="card muted small">SPORTS TRAINING PLANNER & PERIODIZATION PRO · إصدار 1.0 · يعمل دون اتصال بعد التحميل الأول.</div>`;
+  <div class="card muted small">SPORTS TRAINING PLANNER & PERIODIZATION PRO · إصدار 1.3 · يعمل دون اتصال بعد التحميل الأول.</div>`;
 }
 afterRender.settings = () => {
-  $("#dark").onchange = e => { S.settings.dark = e.target.checked; save(); applyTheme(); };
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || o.v !== 1) throw 0; S = Object.assign(blank(), o); save(); applyTheme(); toast("تم الاستيراد"); location.hash = "#home"; go(); } catch (er) { toast("ملف غير صالح"); } }; r.readAsText(f); };
 };
-function applyTheme() { document.body.classList.toggle("dark", !!S.settings.dark); }
+function applyTheme() { document.body.classList.add("dark"); }
 
 /* ---------- events (delegation) ---------- */
 document.addEventListener("click", ev => {
