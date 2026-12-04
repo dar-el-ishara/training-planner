@@ -359,14 +359,26 @@ const ART_POSE = {
  land:{h:[30,18],s:[30,28],p:[28,48],a:[[16,40],[44,40]],k:[[22,62],[36,62]],f:[[22,76],[38,76]]},
  crouch:{h:[42,34],s:[36,40],p:[24,52],a:[[44,58],[48,60]],k:[[38,60],[14,68]],f:[[38,76],[4,76]]},
  breathe:{h:[30,10],s:[30,20],p:[30,42],a:[[20,2],[40,2]],k:[[27,58],[33,58]],f:[[26,76],[34,76]]},
+ pushdown:{h:[6,52],s:[14,54],p:[40,56],a:[[14,62],[16,62]],k:[[54,58],[56,59]],f:[[68,62],[68,62]]},
+ plank2:{h:[6,38],s:[14,42],p:[40,48],a:[[22,62],[24,62]],k:[[54,55],[56,56]],f:[[68,62],[68,62]]},
+ onefoot2:{h:[30,10],s:[30,20],p:[30,42],a:[[12,30],[48,30]],k:[[24,58],[36,56]],f:[[16,64],[30,76]]},
+ run:{h:[40,12],s:[36,22],p:[28,44],a:[[46,34],[22,30]],k:[[40,50],[24,62]],f:[[46,64],[14,76]]},
  lie:{h:[2,64],s:[12,64],p:[36,64],a:[[24,66],[26,66]],k:[[50,64],[52,66]],f:[[64,64],[66,66]]}
 };
 const ART_COL={bg:"#141c33",line:"#2a3556",red:"#ef5350",or:"#ffa726",tx:"#e8ecf5",gr:"#8d99b3"};
-function artFig(op){const[,name,x,y,flip,sc]=op;const P=ART_POSE[name];const k=sc||1;const X=px=>x+(flip?70-px:px)*k,Y=py=>y+py*k;
- const L=(a,b)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${ART_COL.tx}" stroke-width="3" stroke-linecap="round"/>`;
- let o=L(P.s,P.p);[0,1].forEach(i=>{o+=L(P.s,P.a[i])+L(P.p,P.k[i])+L(P.k[i],P.f[i]);});
- o+=`<circle cx="${X(P.h[0])}" cy="${Y(P.h[1])}" r="${6*k}" fill="${ART_COL.red}"/>`;
+const ART_ANIM={kneeup:"stand",heel:"stand",side:"stand",lunge:"stand",squat:"stand",pushup:"pushdown",plank:"plank2",bridge:"lie",onefoot:"onefoot2",stretchquad:"stand",stretchham:"stand",stretchcalf:"stand",jump:"land",land:"jump",crouch:"run",breathe:"stand",stand:"stand",lie:"bridge",pushdown:"pushup",plank2:"plank",onefoot2:"onefoot",run:"crouch"};
+let _an=0;
+function artAnim(attr,vals,extra){return `<animate attributeName="${attr}" values="${vals.join(";")}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="2.4s" repeatCount="indefinite" ${extra||""}/>`;}
+function artFig(op){const[,name,x,y,flip,sc]=op;const P=ART_POSE[name],Q=ART_POSE[ART_ANIM[name]]||P;const k=sc||1;const X=px=>+(x+(flip?70-px:px)*k).toFixed(1),Y=py=>+(y+py*k).toFixed(1);const ph=flip?'begin="-1.2s"':"";
+ const L=(a,b,a2,b2)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${ART_COL.tx}" stroke-width="3" stroke-linecap="round">${artAnim("x1",[X(a2[0]),X(a[0]),X(a2[0])],ph)}${artAnim("y1",[Y(a2[1]),Y(a[1]),Y(a2[1])],ph)}${artAnim("x2",[X(b2[0]),X(b[0]),X(b2[0])],ph)}${artAnim("y2",[Y(b2[1]),Y(b[1]),Y(b2[1])],ph)}</line>`;
+ let o=L(P.s,P.p,Q.s,Q.p);[0,1].forEach(i=>{o+=L(P.s,P.a[i],Q.s,Q.a[i])+L(P.p,P.k[i],Q.p,Q.k[i])+L(P.k[i],P.f[i],Q.k[i],Q.f[i]);});
+ o+=`<circle cx="${X(P.h[0])}" cy="${Y(P.h[1])}" r="${6*k}" fill="${ART_COL.red}">${artAnim("cx",[X(Q.h[0]),X(P.h[0]),X(Q.h[0])],ph)}${artAnim("cy",[Y(Q.h[1]),Y(P.h[1]),Y(Q.h[1])],ph)}</circle>`;
  o+=`<line x1="${x}" y1="${Y(77)}" x2="${x+70*k}" y2="${Y(77)}" stroke="${ART_COL.line}" stroke-width="2"/>`;return o;}
+let _ballPts=[],_dn=0;
+function artMover(c,q){const[x1,y1]=c,[x2,y2]=[c[c.length-2],c[c.length-1]];const ball=_ballPts.some(p=>Math.hypot(p[0]-x1,p[1]-y1)<14);
+ const path=q?`M${c[0]},${c[1]} Q${c[2]},${c[3]} ${x2},${y2}`:`M${x1},${y1} L${x2},${y2}`;
+ const dur=(1.6+Math.hypot(x2-x1,y2-y1)/90).toFixed(1)+"s";
+ return `<g opacity="0"><circle r="${ball?3.8:5.5}" fill="${ball?ART_COL.tx:ART_COL.red}" stroke="${ball?ART_COL.bg:ART_COL.tx}" stroke-width="1.5"/><animateMotion path="${path}" dur="${dur}" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".4 0 .2 1"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="${dur}" repeatCount="indefinite"/></g>`;}
 function artOp(op){const t=op[0],C=ART_COL;
  if(t==="F")return artFig(op);
  if(t==="C")return `<path d="M${op[1]-5},${op[2]+5} L${op[1]},${op[2]-6} L${op[1]+5},${op[2]+5}Z" fill="${C.or}"/>`;
@@ -376,16 +388,16 @@ function artOp(op){const t=op[0],C=ART_COL;
   const ang=Math.atan2(y2-(q?cy:y1),x2-(q?cx:x1)),hx=x2-Math.cos(ang)*7,hy=y2-Math.sin(ang)*7;
   const head=`<polygon points="${x2},${y2} ${hx+Math.sin(ang)*4.5},${hy-Math.cos(ang)*4.5} ${hx-Math.sin(ang)*4.5},${hy+Math.cos(ang)*4.5}" fill="${C.or}"/>`;
   const da=d?'stroke-dasharray="4 3" ':'';
-  return (q?`<path d="M${x1},${y1} Q${cx},${cy} ${hx},${hy}" fill="none" stroke="${C.or}" stroke-width="2" ${da}/>`:`<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${C.or}" stroke-width="2" ${da}/>`)+head;}
+  return (q?`<path d="M${x1},${y1} Q${cx},${cy} ${hx},${hy}" fill="none" stroke="${C.or}" stroke-width="2" ${da}/>`:`<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${C.or}" stroke-width="2" ${da}/>`)+head+artMover(q?[x1,y1,cx,cy,x2,y2]:[x1,y1,x2,y2],q);}
  if(t==="T")return `<text x="${op[1]}" y="${op[2]}" fill="${op[4]||C.tx}" font-size="${op[5]||10}" text-anchor="middle" font-family="sans-serif">${op[3]}</text>`;
  if(t==="R")return `<rect x="${op[1]}" y="${op[2]}" width="${op[3]}" height="${op[4]}" fill="none" stroke="${C.line}" stroke-width="2"/>`;
  if(t==="L")return `<line x1="${op[1]}" y1="${op[2]}" x2="${op[3]}" y2="${op[4]}" stroke="${op[5]||C.line}" stroke-width="2"/>`;
  if(t==="G")return `<rect x="${op[1]-18}" y="${op[2]}" width="36" height="12" fill="none" stroke="${C.tx}" stroke-width="2"/>`;
  if(t==="LD"){let o="";for(let i=0;i<op[3];i++)o+=`<rect x="${op[1]+i*28}" y="${op[2]}" width="28" height="22" fill="none" stroke="${C.gr}" stroke-width="2"/>`;return o;}
- if(t==="D")return `<circle cx="${op[1]}" cy="${op[2]}" r="4" fill="${op[3]||C.red}"/>`;
- if(t==="TL"){const bars=op[1],tot=bars.reduce((a,b)=>a+b[1],0);let x=10,o="";bars.forEach(b=>{const w=180*b[1]/tot;o+=`<rect x="${x}" y="50" width="${w-2}" height="26" fill="${b[2]}"/><text x="${x+w/2-1}" y="67" fill="#fff" font-size="9" text-anchor="middle" font-family="sans-serif">${b[0]}</text>`;x+=w;});return o;}
+ if(t==="D"){const d=(_dn++*0.35).toFixed(2);return `<circle cx="${op[1]}" cy="${op[2]}" r="4" fill="${op[3]||C.red}" opacity=".3"><animate attributeName="opacity" values=".3;1;.3;.3" keyTimes="0;.15;.35;1" dur="3.2s" begin="${d}s" repeatCount="indefinite"/></circle>`;}
+ if(t==="TL"){const bars=op[1],tot=bars.reduce((a,b)=>a+b[1],0);let x=10,o="";bars.forEach(b=>{const w=180*b[1]/tot;o+=`<rect x="${x}" y="50" width="${w-2}" height="26" fill="${b[2]}"/><text x="${x+w/2-1}" y="67" fill="#fff" font-size="9" text-anchor="middle" font-family="sans-serif">${b[0]}</text>`;x+=w;});return o+`<line x1="10" y1="42" x2="10" y2="84" stroke="${ART_COL.or}" stroke-width="3"><animate attributeName="x1" values="10;190" dur="4s" repeatCount="indefinite"/><animate attributeName="x2" values="10;190" dur="4s" repeatCount="indefinite"/></line>`;}
  return "";}
-function artSvg(ops){return `<svg viewBox="0 0 200 120" class="art" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="${ART_COL.or}"/></marker></defs><rect width="200" height="120" rx="8" fill="${ART_COL.bg}"/>${ops.map(artOp).join("")}</svg>`;}
+function artSvg(ops){_dn=0;_ballPts=ops.filter(o=>o[0]==="B").map(o=>[o[1],o[2]]);return `<svg viewBox="0 0 200 120" class="art" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="${ART_COL.or}"/></marker></defs><rect width="200" height="120" rx="8" fill="${ART_COL.bg}"/>${ops.map(artOp).join("")}</svg>`;}
 const _R=["R",10,8,180,104],_r=ART_COL.red,_g=ART_COL.gr;
 const ART={
 w1:[[_R,["P",60,60],["B",74,64],["A",76,64,120,50],["T",100,24,"دفع الكرة بالقدمين بالتبادل"]],
