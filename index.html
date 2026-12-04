@@ -808,7 +808,7 @@ function vSettings() {
   return `<div class="card muted small">التصميم الليلي ثابت (خلفية داكنة).</div>
   <div class="card"><h3>النسخ الاحتياطي</h3><div class="row wrap"><button class="btn" data-act="exportAll">تصدير نسخة JSON</button><label class="btn ghost">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="muted small">البيانات محفوظة على جهازك فقط (التخزين المحلي). امسح بيانات المتصفح أو التطبيق يحذفها، لذلك صدّر نسخة بانتظام.</div></div>
   <div class="card"><button class="btn danger" data-act="wipe">حذف كل البيانات</button></div>
-  <div class="card muted small">SPORTS TRAINING PLANNER & PERIODIZATION PRO · إصدار 1.6 · يعمل دون اتصال بعد التحميل الأول.</div>`;
+  <div class="card muted small">SPORTS TRAINING PLANNER & PERIODIZATION PRO · إصدار 1.7 · يعمل دون اتصال بعد التحميل الأول.</div>`;
 }
 afterRender.settings = () => {
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || o.v !== 1) throw 0; S = Object.assign(blank(), o); save(); applyTheme(); toast("تم الاستيراد"); location.hash = "#home"; go(); } catch (er) { toast("ملف غير صالح"); } }; r.readAsText(f); };
