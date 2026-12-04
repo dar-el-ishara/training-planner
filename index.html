@@ -49,6 +49,8 @@ header{background:#0a1020!important;border-bottom:2px solid var(--btn)}header h1
 @media print{body{background:#fff;color:#000}.card h2,.card h3{color:#b71c1c}}
 
 .fig{background:#111a2e;border-radius:8px;padding:8px;margin:8px 0}.fig svg{width:100%;height:auto}
+
+.stps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0}.stp{position:relative;background:#141c33;border:1px solid #2a3556;border-radius:10px;padding:6px}.stp .art{width:100%;height:auto;display:block}.stp .sn{position:absolute;top:6px;right:6px;background:#ef5350;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-weight:700;font-size:14px}.stp .st{padding:6px 4px 2px;font-size:14px}
 </style></head><body>
 <header><button id="mbtn" aria-label="القائمة">☰</button><h1 id="title">SPORTS TRAINING PLANNER</h1><select id="tsel" aria-label="الفريق النشط"></select></header>
 <div id="menu"><nav id="nav"></nav></div><main id="main"></main><dialog id="dlg"></dialog><div id="toast"></div>
@@ -586,9 +588,9 @@ function allEx() { return EXERCISES.concat(S.customEx); }
 function vLibrary() {
   const list = allEx().filter(e => (!libF.c || e.cat === libF.c) && (!libF.q || (e.name + e.goal + e.cat).toLowerCase().includes(libF.q.toLowerCase())));
   return `<div class="card"><div class="row"><input id="lq" placeholder="بحث" value="${esc(libF.q)}"><select id="lc">${opt([["", "كل التصنيفات"], ...CATS.map(c => [c, c])], libF.c)}</select><button class="btn sm" data-act="newCustomEx">تمرين جديد</button></div>
-  <div class="muted small">${list.length} تمرين. التمارين الجاهزة قوالب تعليمية كتبها التطبيق بصياغته، وليست منسوبة لمصدر. الرسوم التوضيحية والفيديو غير مضمنة (لا يوجد مصدر مرخص تم التحقق منه). يمكنك إضافة رابط فيديو في تمارينك.</div></div>
+  <div class="muted small">${list.length} تمرين. التمارين الجاهزة قوالب تعليمية كتبها التطبيق بصياغته، وليست منسوبة لمصدر. لكل خطوة رسم توضيحي مرسوم داخل التطبيق (تخطيطي، ليس تصويرًا لحركة لاعب حقيقي). لا توجد فيديوهات لأن أي رابط لم يُتحقق منه لا يُضاف. يمكنك إضافة رابط فيديو في تمارينك.</div></div>
   ${list.map(e => `<div class="card"><div class="row"><b>${esc(e.name)}</b><span class="chip">${esc(e.cat)}</span>${e.builtin ? "" : '<span class="chip">مخصص</span>'}</div><div>${esc(e.goal)}</div><div class="muted small">الفئة: ${esc(e.ages)} (تعتمد الملاءمة أيضًا على مستوى اللاعب ونضجه) · الزمن ${e.min} د · العدد: ${esc(e.n)} · المساحة: ${esc(e.area)}</div>
-  <details><summary>التفاصيل</summary><p><b>الأدوات:</b> ${esc(e.equip)}</p><p><b>التنظيم:</b> ${esc(e.org)}</p><p><b>خطوات الأداء:</b></p><ol>${e.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p><b>الأخطاء الشائعة:</b> ${e.errs.map(esc).join("، ")}</p><p><b>التدرج:</b> ${esc(e.prog)} · <b>تسهيل:</b> ${esc(e.easy)} · <b>تصعيب:</b> ${esc(e.hard)}</p>${e.video ? `<p><a href="${esc(e.video)}" target="_blank" rel="noopener">فيديو</a></p>` : ""}</details>
+  <details><summary>التفاصيل</summary><p><b>الأدوات:</b> ${esc(e.equip)}</p><p><b>التنظيم:</b> ${esc(e.org)}</p><p><b>خطوات الأداء:</b></p><div class="stps">${e.steps.map((x, i) => `<div class="stp"><div class="sn">${i + 1}</div>${typeof exArt === "function" ? exArt(e.id, i) : ""}<div class="st">${esc(x)}</div></div>`).join("")}</div><p><b>الأخطاء الشائعة:</b> ${e.errs.map(esc).join("، ")}</p><p><b>التدرج:</b> ${esc(e.prog)} · <b>تسهيل:</b> ${esc(e.easy)} · <b>تصعيب:</b> ${esc(e.hard)}</p>${e.video ? `<p><a href="${esc(e.video)}" target="_blank" rel="noopener">فيديو</a></p>` : ""}</details>
   <div class="row"><button class="btn sm" data-act="addToSession" data-id="${e.id}">إضافة لوحدة</button>${e.builtin ? "" : `<button class="btn sm danger" data-act="delCustomEx" data-id="${e.id}">حذف</button>`}</div></div>`).join("")}`;
 }
 afterRender.library = () => { if (!$("#lq")) return; $("#lq").oninput = e => { libF.q = e.target.value; clearTimeout(afterRender.t); afterRender.t = setTimeout(() => { const pos = e.target.selectionStart; rerender(); const n = $("#lq"); n.focus(); n.setSelectionRange(pos, pos); }, 300); }; $("#lc").onchange = e => { libF.c = e.target.value; rerender(); }; };
@@ -808,7 +810,7 @@ function vSettings() {
   return `<div class="card muted small">التصميم الليلي ثابت (خلفية داكنة).</div>
   <div class="card"><h3>النسخ الاحتياطي</h3><div class="row wrap"><button class="btn" data-act="exportAll">تصدير نسخة JSON</button><label class="btn ghost">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="muted small">البيانات محفوظة على جهازك فقط (التخزين المحلي). امسح بيانات المتصفح أو التطبيق يحذفها، لذلك صدّر نسخة بانتظام.</div></div>
   <div class="card"><button class="btn danger" data-act="wipe">حذف كل البيانات</button></div>
-  <div class="card muted small">SPORTS TRAINING PLANNER & PERIODIZATION PRO · إصدار 1.7 · يعمل دون اتصال بعد التحميل الأول.</div>`;
+  <div class="card muted small">SPORTS TRAINING PLANNER & PERIODIZATION PRO · إصدار 1.8 · يعمل دون اتصال بعد التحميل الأول.</div>`;
 }
 afterRender.settings = () => {
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || o.v !== 1) throw 0; S = Object.assign(blank(), o); save(); applyTheme(); toast("تم الاستيراد"); location.hash = "#home"; go(); } catch (er) { toast("ملف غير صالح"); } }; r.readAsText(f); };
