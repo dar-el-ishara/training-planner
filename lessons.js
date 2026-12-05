@@ -369,11 +369,48 @@ const ART_COL={bg:"#141c33",line:"#2a3556",red:"#ef5350",or:"#ffa726",tx:"#e8ecf
 const ART_ANIM={kneeup:"stand",heel:"stand",side:"stand",lunge:"stand",squat:"stand",pushup:"pushdown",plank:"plank2",bridge:"lie",onefoot:"onefoot2",stretchquad:"stand",stretchham:"stand",stretchcalf:"stand",jump:"land",land:"jump",crouch:"run",breathe:"stand",stand:"stand",lie:"bridge",pushdown:"pushup",plank2:"plank",onefoot2:"onefoot",run:"crouch"};
 let _an=0;
 function artAnim(attr,vals,extra){return `<animate attributeName="${attr}" values="${vals.join(";")}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="2.4s" repeatCount="indefinite" ${extra||""}/>`;}
-function artFig(op){const[,name,x,y,flip,sc]=op;const P=ART_POSE[name],Q=ART_POSE[ART_ANIM[name]]||P;const k=sc||1;const X=px=>+(x+(flip?70-px:px)*k).toFixed(1),Y=py=>+(y+py*k).toFixed(1);const ph=flip?'begin="-1.2s"':"";
- const L=(a,b,a2,b2)=>`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${ART_COL.tx}" stroke-width="3" stroke-linecap="round">${artAnim("x1",[X(a2[0]),X(a[0]),X(a2[0])],ph)}${artAnim("y1",[Y(a2[1]),Y(a[1]),Y(a2[1])],ph)}${artAnim("x2",[X(b2[0]),X(b[0]),X(b2[0])],ph)}${artAnim("y2",[Y(b2[1]),Y(b[1]),Y(b2[1])],ph)}</line>`;
- let o=L(P.s,P.p,Q.s,Q.p);[0,1].forEach(i=>{o+=L(P.s,P.a[i],Q.s,Q.a[i])+L(P.p,P.k[i],Q.p,Q.k[i])+L(P.k[i],P.f[i],Q.k[i],Q.f[i]);});
- o+=`<circle cx="${X(P.h[0])}" cy="${Y(P.h[1])}" r="${6*k}" fill="${ART_COL.red}">${artAnim("cx",[X(Q.h[0]),X(P.h[0]),X(Q.h[0])],ph)}${artAnim("cy",[Y(Q.h[1]),Y(P.h[1]),Y(Q.h[1])],ph)}</circle>`;
- o+=`<line x1="${x}" y1="${Y(77)}" x2="${x+70*k}" y2="${Y(77)}" stroke="${ART_COL.line}" stroke-width="2"/>`;return o;}
+const ART_FIG={body:"#3b4870",bodyB:"#2b3657",shirt:"#4c5e95",edge:"#9aa6c0",joint:"#ffa726",boot:"#ef5350",head:"#cfd8ea",sh:"#0a1020"};
+function artGeo(P){const s=P.s,p=P.p;const dx=p[0]-s[0],dy=p[1]-s[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,shW=8.6,hipW=4.8;
+ const G={s,n:[nx,ny],sL:[s[0]-nx*shW,s[1]-ny*shW],sR:[s[0]+nx*shW,s[1]+ny*shW],hL:[p[0]-nx*hipW,p[1]-ny*hipW],hR:[p[0]+nx*hipW,p[1]+ny*hipW],p,hd:P.h,arm:[],leg:[]};
+ for(let i=0;i<2;i++){const sh=i?G.sR:G.sL,el=P.a[i],vx=el[0]-sh[0],vy=el[1]-sh[1],vl=Math.hypot(vx,vy)||1,ux=vx/vl,uy=vy/vl,a1=10*Math.PI/180;
+  const r1=[ux*Math.cos(a1)-uy*Math.sin(a1),ux*Math.sin(a1)+uy*Math.cos(a1)],r2=[ux*Math.cos(a1)+uy*Math.sin(a1),-ux*Math.sin(a1)+uy*Math.cos(a1)];
+  const r=r1[1]>=r2[1]?r1:r2,wl=vl*0.84;
+  G.arm.push({sh,el,wr:[el[0]+r[0]*wl,el[1]+r[1]*wl]});
+  G.leg.push({hp:i?G.hR:G.hL,kn:P.k[i],an:P.f[i]});}
+ return G;}
+function artTaper(A,B,w1,w2){const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+ return `M${(A[0]+nx*w1).toFixed(1)},${(A[1]+ny*w1).toFixed(1)}L${(B[0]+nx*w2).toFixed(1)},${(B[1]+ny*w2).toFixed(1)}L${(B[0]-nx*w2).toFixed(1)},${(B[1]-ny*w2).toFixed(1)}L${(A[0]-nx*w1).toFixed(1)},${(A[1]-ny*w1).toFixed(1)}Z`;}
+function artQuad(a,b,c,d){return `M${a[0]},${a[1]}L${b[0]},${b[1]}L${c[0]},${c[1]}L${d[0]},${d[1]}Z`;}
+function artShape(dp,dq,fill,ph){return `<path d="${dp}" fill="${fill}" stroke="${ART_FIG.edge}" stroke-width="1.1" stroke-linejoin="round">${dq?artAnim("d",[dq,dp,dq],ph):""}</path>`;}
+function artDot(cp,cq,r,fill,ph){return `<circle cx="${cp[0]}" cy="${cp[1]}" r="${r.toFixed(1)}" fill="${fill}" stroke="${ART_FIG.edge}" stroke-width=".7">${cq?artAnim("cx",[cq[0],cp[0],cq[0]],ph)+artAnim("cy",[cq[1],cp[1],cq[1]],ph):""}</circle>`;}
+function artTorso(g,T,k){const s=g.s,p=g.p,n=g.n,wp=6.0*k,hp=4.8*k,mid=[(s[0]+p[0])/2,(s[1]+p[1])/2];
+ const wL=[mid[0]-n[0]*wp,mid[1]-n[1]*wp],wR=[mid[0]+n[0]*wp,mid[1]+n[1]*wp];
+ const hL=[p[0]-n[0]*hp,p[1]-n[1]*hp],hR=[p[0]+n[0]*hp,p[1]+n[1]*hp];
+ const P=[g.sL,g.sR,wR,hR,hL,wL].map(T);
+ return `M${P[0][0]},${P[0][1]}L${P[1][0]},${P[1][1]}L${P[2][0]},${P[2][1]}L${P[3][0]},${P[3][1]}L${P[4][0]},${P[4][1]}L${P[5][0]},${P[5][1]}Z`;}
+function artFig(op){const[,name,x,y,flip,sc]=op;const P=ART_POSE[name],Q=ART_POSE[ART_ANIM[name]]||P;const k=sc||1,ph=flip?'begin="-1.2s"':"";
+ const X=px=>+(x+(flip?70-px:px)*k).toFixed(1),Y=py=>+(y+py*k).toFixed(1),T=p=>[X(p[0]),Y(p[1])],F=ART_FIG;
+ const A=artGeo(P),B=artGeo(Q);
+ const boot=p=>`M${(p[0]-2.4*k).toFixed(1)},${(p[1]-1.8*k).toFixed(1)}L${(p[0]+5.2*k).toFixed(1)},${(p[1]-1.2*k).toFixed(1)}L${(p[0]+5.8*k).toFixed(1)},${(p[1]+2.4*k).toFixed(1)}L${(p[0]-2.8*k).toFixed(1)},${(p[1]+2.4*k).toFixed(1)}Z`;
+ const gy=Math.max(P.f[0][1],P.f[1][1],Q.f[0][1],Q.f[1][1]),gx=(P.f[0][0]+P.f[1][0]+Q.f[0][0]+Q.f[1][0])/4;
+ let o=`<ellipse cx="${X(gx)}" cy="${(Y(gy)+2).toFixed(1)}" rx="${(19*k).toFixed(1)}" ry="${(3.4*k).toFixed(1)}" fill="${F.sh}" opacity=".55"/>`;
+ o+=`<line x1="${x}" y1="${Y(78)}" x2="${(x+70*k).toFixed(1)}" y2="${Y(78)}" stroke="${ART_COL.line}" stroke-width="2"/>`;
+ const limb=(g1,g2,i,back)=>{const l1=g1.leg[i],l2=g2.leg[i],u1=g1.arm[i],u2=g2.arm[i],fill=back?F.bodyB:F.body;
+  return artShape(artTaper(T(l1.hp),T(l1.kn),4.6*k,3.2*k),artTaper(T(l2.hp),T(l2.kn),4.6*k,3.2*k),fill,ph)
+   +artShape(artTaper(T(l1.kn),T(l1.an),3.2*k,2.2*k),artTaper(T(l2.kn),T(l2.an),3.2*k,2.2*k),fill,ph)
+   +artShape(boot(T(l1.an)),boot(T(l2.an)),F.boot,ph)
+   +artShape(artTaper(T(u1.sh),T(u1.el),3.2*k,2.5*k),artTaper(T(u2.sh),T(u2.el),3.2*k,2.5*k),fill,ph)
+   +artShape(artTaper(T(u1.el),T(u1.wr),2.5*k,1.9*k),artTaper(T(u2.el),T(u2.wr),2.5*k,1.9*k),fill,ph);};
+ o+=limb(A,B,0,true);
+ o+=artShape(artTorso(A,T,k),artTorso(B,T,k),F.shirt,ph);
+ o+=`<ellipse cx="${X(A.p[0])}" cy="${Y(A.p[1])}" rx="${(6.2*k).toFixed(1)}" ry="${(3.8*k).toFixed(1)}" fill="${F.bodyB}" stroke="${F.edge}" stroke-width="1.1">${artAnim("cx",[X(B.p[0]),X(A.p[0]),X(B.p[0])],ph)}${artAnim("cy",[Y(B.p[1]),Y(A.p[1]),Y(B.p[1])],ph)}</ellipse>`;
+ o+=artShape(artTaper(T(A.s),T([A.hd[0],A.hd[1]+5.0]),3.2*k,2.6*k),artTaper(T(B.s),T([B.hd[0],B.hd[1]+5.0]),3.2*k,2.6*k),F.body,ph);
+ o+=limb(A,B,1,false);
+ for(let i=0;i<2;i++){const c=i?F.joint:F.edge,a1=A.arm[i],a2=B.arm[i],l1=A.leg[i],l2=B.leg[i];
+  o+=artDot(T(a1.sh),T(a2.sh),2.0*k,c,ph)+artDot(T(a1.el),T(a2.el),1.7*k,c,ph)+artDot(T(a1.wr),T(a2.wr),1.5*k,c,ph);
+  o+=artDot(T(l1.hp),T(l2.hp),1.8*k,c,ph)+artDot(T(l1.kn),T(l2.kn),1.8*k,c,ph)+artDot(T(l1.an),T(l2.an),1.4*k,c,ph);}
+ o+=artDot(T(A.hd),T(B.hd),5.4*k,F.head,ph);
+ return o;}
 let _ballPts=[],_dn=0;
 function artMover(c,q){const[x1,y1]=c,[x2,y2]=[c[c.length-2],c[c.length-1]];const ball=_ballPts.some(p=>Math.hypot(p[0]-x1,p[1]-y1)<14);
  const path=q?`M${c[0]},${c[1]} Q${c[2]},${c[3]} ${x2},${y2}`:`M${x1},${y1} L${x2},${y2}`;
