@@ -275,8 +275,36 @@ function fixDates(){ document.querySelectorAll("input[type=date]").forEach(i => 
   if (!i.dataset.arDate) { i.dataset.arDate = "1"; const s = document.createElement("div"); s.className = "muted small ardate"; i.insertAdjacentElement("afterend", s); i.addEventListener("change", () => { s.textContent = i.value ? fmt(i.value) : ""; }); }
   const s = i.nextElementSibling; if (s && s.classList.contains("ardate")) s.textContent = i.value ? fmt(i.value) : "";
 }); }
+function pickDate(iso, cb) {
+  let y, m; const d0 = iso ? pd(iso) : new Date(); y = d0.getFullYear(); m = d0.getMonth();
+  const draw = () => {
+    const first = new Date(y, m, 1), nd = new Date(y, m + 1, 0).getDate(), off = (first.getDay() + 1) % 7;
+    let cells = "";
+    for (let i = 0; i < off; i++) cells += '<div class="cd empty"></div>';
+    for (let dd = 1; dd <= nd; dd++) { const ds = fd(new Date(y, m, dd)); cells += `<div class="cd${ds === iso ? " tod" : ""}" data-pk="${ds}"><b>${dd}</b></div>`; }
+    dlg(`<h3>اختر التاريخ</h3><div class="row"><button class="btn sm" type="button" id="pkm">‹</button><b>${MONTHS[m]} ${arNum(y)}</b><button class="btn sm" type="button" id="pkp">›</button></div><div class="cal">${DAYNAMES.map(x => `<div class="ch">${x}</div>`).join("")}${cells}</div>`, null);
+    const dx = $("#dx"); if (dx) dx.textContent = "إغلاق";
+    $("#pkm").onclick = () => { m--; if (m < 0) { m = 11; y--; } draw(); };
+    $("#pkp").onclick = () => { m++; if (m > 11) { m = 0; y++; } draw(); };
+    $("#dlg").querySelectorAll("[data-pk]").forEach(el => el.onclick = () => { cb(el.dataset.pk); $("#dlg").close(); });
+  };
+  draw();
+}
+
 function arifyInputs(root){
   if (!root) return;
+  root.querySelectorAll('input[type="date"]').forEach(inp => {
+    if (inp.dataset.darified) return;
+    inp.dataset.darified = "1";
+    inp.style.display = "none";
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "dbtn";
+    const setLbl = () => { b.textContent = inp.value ? fmt(inp.value) : "اختر التاريخ"; };
+    setLbl();
+    b.onclick = () => pickDate(inp.value || today(), v => { inp.value = v; setLbl(); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); });
+    inp.insertAdjacentElement("afterend", b);
+    inp.addEventListener("change", setLbl);
+  });
   root.querySelectorAll('input[type="number"]').forEach(inp => {
     if (inp.dataset.arified) return;
     inp.dataset.arified = "1";
@@ -370,7 +398,7 @@ function dlg(html, onOk, okText = "حفظ") {
   const d = $("#dlg"); d.innerHTML = `<form method="dialog" class="dlgbox"><div class="dlgbody">${html}</div><div class="row end"><button value="x" class="btn ghost" type="button" id="dx">إلغاء</button>${onOk ? `<button class="btn" id="dok" type="button">${okText}</button>` : ""}</div></form>`;
   $("#dx").onclick = () => d.close();
   if (onOk) $("#dok").onclick = () => { if (onOk(d) !== false) d.close(); };
-  arDigits(d); artLazy();
+  arDigits(d); arifyInputs(d); artLazy();
   d.showModal();
 }
 const iso = x => `<span class="iso">${x}</span>`;
