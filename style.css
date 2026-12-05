@@ -78,6 +78,7 @@ table.t input,table.t select{width:100%;min-width:64px;padding:6px;min-height:36
 .cd.tod{border-color:var(--h);border-width:2px}
 .cd.empty{border:0;background:transparent}
 .cd b{display:block;font-variant-numeric:tabular-nums}
+.iso{unicode-bidi:isolate}
 svg.ic{width:10px;height:10px;vertical-align:-1px;margin-inline-end:3px}
 .ev svg.ic{width:9px;height:9px;margin-inline-end:2px}
 .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:5px;justify-content:center}
@@ -117,3 +118,9 @@ details summary{cursor:pointer;color:var(--h)}
 .dot{border:2px solid var(--m);background:transparent}
 .dot.on{background:var(--h);border-color:var(--h)}
 @media print{header,#menu,.noprint,.btn,#toast{display:none!important}body{background:#fff;color:#000}html{font-size:14px}.card{border:1px solid #bbb;break-inside:avoid}.onlyprint{display:block;white-space:pre-wrap}}
+
+.intro{padding:2px 0 6px}
+.introt{color:var(--h);font-size:1.3rem;margin:0 0 8px}
+.introl{color:var(--t);margin:0 0 12px}
+.introp{margin:0;padding-inline-start:18px;color:var(--t)}
+.introp li{margin-bottom:8px}
