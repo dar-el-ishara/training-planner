@@ -51,8 +51,12 @@ header{background:#0a1020!important;border-bottom:2px solid var(--btn)}header h1
 .fig{background:#111a2e;border-radius:8px;padding:8px;margin:8px 0}.fig svg{width:100%;height:auto}
 
 .stps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0}.stp{position:relative;background:#141c33;border:1px solid #2a3556;border-radius:10px;padding:6px}.stp .art{width:100%;height:auto;display:block}.stp .sn{position:absolute;top:6px;right:6px;background:#ef5350;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-weight:700;font-size:14px}.stp .st{padding:6px 4px 2px;font-size:14px}
+
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--gr);vertical-align:middle;margin-inline-end:7px}
+.dot.on{background:var(--btn);border-color:var(--btn)}
+.mday{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--btn);vertical-align:middle;margin-inline-start:4px}
 </style></head><body>
-<header><button id="mbtn" aria-label="القائمة">☰</button><div id="ht"><h1 id="title">الرئيسية</h1><div id="brand">مخطط التدريب الرياضي</div></div><select id="tsel" aria-label="الفريق النشط"></select></header>
+<header><button id="mbtn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 5.5h16"/><path d="M3 11h16"/><path d="M3 16.5h16"/></g></svg></button><div id="ht"><h1 id="title">الرئيسية</h1><div id="brand">مخطط التدريب الرياضي</div></div><select id="tsel" aria-label="الفريق النشط"></select></header>
 <div id="menu"><nav id="nav"></nav></div><main id="main"></main><dialog id="dlg"></dialog><div id="toast"></div>
 <script>/* ===== Static knowledge data. Citations are limited to papers whose titles/venues were checked against PubMed/DOI on 2026-12-03. ===== */
 const REVIEWED = "2026-12-03";
@@ -310,6 +314,19 @@ let S;
 function load() { try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("تعذر الحفظ: المساحة ممتلئة"); } }
 load();
+
+function seedDemo() {
+  try {
+    const delta = diffD(DEMO._base, today());
+    const d = JSON.parse(JSON.stringify(DEMO)); delete d._base;
+    const sh = x => addD(x, delta);
+    Object.values(d.plans).forEach(p => { p.start = sh(p.start); p.end = sh(p.end); (p.blocks || []).forEach(b => { b.start = sh(b.start); b.end = sh(b.end); }); });
+    ["matches", "events", "sessions", "loads", "well", "tests"].forEach(k => (d[k] || []).forEach(o => { if (o.date) o.date = sh(o.date); }));
+    const days = {}; Object.entries(d.days || {}).forEach(([k, v]) => { const [t, dt] = k.split("|"); days[t + "|" + sh(dt)] = v; }); d.days = days;
+    S = Object.assign(blank(), d); S.demo = true; save();
+  } catch (e) { S = blank(); }
+}
+if (!S.teams.length) seedDemo();
 const team = () => S.teams.find(t => t.id === S.active) || null;
 const tid = () => S.active || "";
 const tplayers = () => S.players.filter(p => p.teamId === tid());
@@ -437,7 +454,7 @@ function vHome() {
   const t = team(); const nm = tmatches().filter(m => m.date >= today())[0];
   const cards = [["academy", "الأكاديمية التعليمية", "5 مستويات ودروس واختبارات"], ["annual", "الخطة السنوية", "موسم كامل وكتل قابلة للتعديل"], ["meso", "الدورة المتوسطة", "تصميم عدة أسابيع"], ["micro", "الدورة الصغرى", "الأسبوع التدريبي ونماذجه"], ["session", "مصمم الوحدة", "بناء الحصة بحساب الزمن"], ["library", "مكتبة التمارين", "تمارين قابلة للإضافة للوحدات"], ["load", "إدارة الأحمال", "حمل الوحدة ومخططات"], ["players", "متابعة اللاعبين", "حضور وتعب ونوم وألم"], ["calendar", "تقويم المباريات", "مباريات وراحة وسفر"], ["sim", "المحاكي", "7 حالات عملية"], ["reports", "التقارير", "تقارير وطباعة"], ["assistant", "مساعد التخطيط", "قاعدة معرفة وأدوات محلية"], ["football", "تخطيط كرة القدم", "مكونات وحدات نموذجية"], ["youth", "البراعم والناشئين", "قوالب حسب المرحلة"], ["refs", "المراجع", "مصادر موثقة وتاريخ المراجعة"]];
   const done = Object.keys(S.done).length, totalL = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
-  return `${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
+  return `${S.demo ? `<div class="card warn">الفريق المعروض الآن <b>فريق نموذجي</b> ببياناته الكاملة (لاعبون، خطة سنوية، وحدات، أحمال، مباريات، اختبارات) لتجربة كل قسم. عدّله كما تريد، أو <button class="btn sm ghost" data-act="clearDemo">امسحه وابدأ بفريقي</button></div>` : ""}${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
   <div class="card"><b>${t ? esc(t.name) : "بدون فريق"}</b>${t ? ` <span class="muted">(${esc(t.age || "")})</span>` : ""}
    <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div><div><b>${done}/${totalL}</b>دروس</div></div>
    ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (بعد ${diffD(today(), nm.date)} يوم)</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
@@ -471,7 +488,7 @@ function vAcademy() {
       <h3>اختبار</h3>${q}<button class="btn" data-act="checkQuiz" data-id="${L.id}">تصحيح</button> <span id="qsum"></span>`;
     }
   }
-  return LEVELS.map(l => `<div class="card"><h3>${esc(l.title)}</h3>${l.lessons.map(x => `<a class="line row" href="#academy/${x.id}"><span>${S.done[x.id] ? "✅" : "▫️"} ${esc(x.title)}</span>${S.quiz[x.id] != null ? `<span class="muted">${S.quiz[x.id]}%</span>` : ""}</a>`).join("")}</div>`).join("") +
+  return LEVELS.map(l => `<div class="card"><h3>${esc(l.title)}</h3>${l.lessons.map(x => `<a class="line row" href="#academy/${x.id}"><span><span class="dot${S.done[x.id] ? " on" : ""}"></span> ${esc(x.title)}</span>${S.quiz[x.id] != null ? `<span class="muted">${S.quiz[x.id]}%</span>` : ""}</a>`).join("")}</div>`).join("") +
     `<div class="card"><h3>قاموس المصطلحات (إنجليزي / نطق / ترجمة)</h3><input id="gs" placeholder="بحث"><div id="gl">${glossHtml("")}</div></div>`;
 }
 function glossHtml(q) { q = q.toLowerCase(); return `<table class="t"><tr><th>المصطلح</th><th>النطق</th><th>الترجمة</th><th>المعنى</th></tr>${GLOSSARY.filter(g => !q || g.join(" ").toLowerCase().includes(q)).map(g => `<tr><td dir="ltr">${esc(g[0])}</td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td>${esc(g[3])}</td></tr>`).join("")}</table>`; }
@@ -697,7 +714,7 @@ let simS = null;
 function vSim() {
   if (!simS) return SCEN.map(s => `<div class="card"><b>${s.name}</b><div class="muted">${s.info}</div><button class="btn sm" data-act="simStart" data-id="${s.id}">ابدأ الحالة</button>${S.sims[s.id] ? `<span class="chip">آخر محاولة: ${S.sims[s.id]} ملاحظات</span>` : ""}</div>`).join("") + `<div class="muted small">المحاكي تعليمي. التحليل يعتمد على قواعد تدريبية عامة، وليس حكمًا نهائيًا على خطتك.</div>`;
   const sc = SCEN.find(x => x.id === simS.id);
-  const rows = DAYNAMES.map((d, i) => { const v = simS.days[i]; const isM = sc.match.includes(i); const av = sc.avail.includes(i) || isM; return `<tr><td>${d}${isM ? " ⚽" : ""}</td><td><select class="sd" data-i="${i}" ${isM ? "disabled" : ""}>${opt(isM ? [["M", "مباراة"]] : [["R", "راحة"], ["V", "استشفاء"], ["T", "تدريب"]], isM ? "M" : v.type)}</select></td><td><input class="mini sd" data-i="${i}" data-k="min" type="number" value="${v.min}" ${isM || v.type === "R" ? "disabled" : ""}></td><td><input class="mini sd" data-i="${i}" data-k="rpe" type="number" step="0.5" value="${v.rpe}" ${isM || v.type === "R" ? "disabled" : ""}></td><td>${sRPE(v.min, v.rpe)}</td></tr>`; }).join("");
+  const rows = DAYNAMES.map((d, i) => { const v = simS.days[i]; const isM = sc.match.includes(i); const av = sc.avail.includes(i) || isM; return `<tr><td>${d}${isM ? "<span class=\"mday\"></span>" : ""}</td><td><select class="sd" data-i="${i}" ${isM ? "disabled" : ""}>${opt(isM ? [["M", "مباراة"]] : [["R", "راحة"], ["V", "استشفاء"], ["T", "تدريب"]], isM ? "M" : v.type)}</select></td><td><input class="mini sd" data-i="${i}" data-k="min" type="number" value="${v.min}" ${isM || v.type === "R" ? "disabled" : ""}></td><td><input class="mini sd" data-i="${i}" data-k="rpe" type="number" step="0.5" value="${v.rpe}" ${isM || v.type === "R" ? "disabled" : ""}></td><td>${sRPE(v.min, v.rpe)}</td></tr>`; }).join("");
   return `<a href="#sim" data-act="simBack">رجوع</a><div class="card"><h3>${sc.name}</h3><div class="muted">${sc.info}${sc.note ? "<br>" + sc.note : ""}</div><div>اكتب خطتك للأسبوع (السبت-الجمعة): وزع الوحدات والأحمال.</div><div class="tscroll"><table class="t"><tr><th>اليوم</th><th>النوع</th><th>دقائق</th><th>الجهد المدرك</th><th>AU</th></tr>${rows}</table></div><button class="btn" data-act="simAnalyze">حلل اختياراتي</button></div><div id="simres"></div>`;
 }
 function simAnalyze() {
@@ -821,7 +838,7 @@ function vSettings() {
   return `<div class="card muted small">التصميم الليلي ثابت (خلفية داكنة).</div>
   <div class="card"><h3>النسخ الاحتياطي</h3><div class="row wrap"><button class="btn" data-act="exportAll">تصدير نسخة JSON</button><label class="btn ghost">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="muted small">البيانات محفوظة على جهازك فقط (التخزين المحلي). امسح بيانات المتصفح أو التطبيق يحذفها، لذلك صدّر نسخة بانتظام.</div></div>
   <div class="card"><button class="btn danger" data-act="wipe">حذف كل البيانات</button></div>
-  <div class="card muted small">مخطط التدريب الرياضي · إصدار 2.2 · يعمل دون اتصال بعد التحميل الأول.</div>`;
+  <div class="card muted small">مخطط التدريب الرياضي · إصدار 2.3 · يعمل دون اتصال بعد التحميل الأول.</div>`;
 }
 afterRender.settings = () => {
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || o.v !== 1) throw 0; S = Object.assign(blank(), o); save(); applyTheme(); toast("تم الاستيراد"); location.hash = "#home"; go(); } catch (er) { toast("ملف غير صالح"); } }; r.readAsText(f); };
@@ -888,6 +905,7 @@ const actions = {
   addEx: (e) => { curSession.ex.push({ sec: +e.dataset.sec, name: "", goal: "", min: 10, sets: 1, reps: "", rest: 0, area: "", equip: "", n: "", rpe: 5 }); rerender(); },
   delEx: (e) => { curSession.ex.splice(+e.dataset.i, 1); rerender(); },
   pickEx: (e) => { const sec = +e.dataset.sec; dlg(`<h3>اختر تمرينًا</h3><input id="pq" placeholder="بحث" style="width:100%"><div id="pl2">${pickList("")}</div>`, null); $("#pq").oninput = x => $("#pl2").innerHTML = pickList(x.target.value); $("#dlg").onclick = ev => { const b = ev.target.closest("[data-pick]"); if (!b) return; addExToSession(b.dataset.pick, sec); $("#dlg").close(); }; },
+  clearDemo: () => { S = blank(); S.demo = false; save(); go(); toast("مسحت الفريق النموذجي. أنشئ فريقك من صفحة الفرق"); },
   saveSession: () => { const s = curSession; if (!s.title) s.title = "وحدة " + s.date; const i = S.sessions.findIndex(x => x.id === s.id); if (i >= 0) S.sessions[i] = s; else S.sessions.push(s); save(); toast("تم حفظ الوحدة"); rerender(); },
   printSession: () => doPrint(),
   /* library */
