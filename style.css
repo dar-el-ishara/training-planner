@@ -32,8 +32,9 @@ main{padding:10px;max-width:900px;margin:auto;padding-bottom:90px}
 .card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:14px;margin:10px 0}
 .card.warn{border-color:var(--p);background:var(--chip)}
 .card h2,.card h3{margin:.2em 0 .5em}
-.note{background:var(--chip);border-right:4px solid var(--p);padding:10px 12px;border-radius:12px;margin:10px 0}
-.note.ok{border-color:var(--ok)}.note.bad{border-color:var(--bad)}
+.note{position:relative;overflow:hidden;background:var(--chip);padding:10px 12px;border-radius:12px;margin:10px 0}
+.note::after{content:"";position:absolute;top:0;bottom:0;inset-inline-end:0;width:4px;background:var(--p)}
+.note.ok::after{background:var(--ok)}.note.bad::after{background:var(--bad)}
 .muted{color:var(--m)}.small{font-size:.78rem}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{background:var(--c);border:1px solid var(--b);border-top:6px solid var(--p);border-radius:18px;padding:10px;text-decoration:none;color:var(--t);display:flex;gap:8px;align-items:center;min-height:104px}
@@ -77,11 +78,12 @@ table.t input,table.t select{width:100%;min-width:64px;padding:6px;min-height:36
 .cd.tod{border-color:var(--h);border-width:2px}
 .cd.empty{border:0;background:transparent}
 .cd b{display:block;font-variant-numeric:tabular-nums}
+.ev svg.ic{width:9px;height:9px;vertical-align:-1px;margin-inline-end:2px}
 .ev{display:block;border-radius:6px;padding:0 3px;margin-top:2px;font-size:.6rem;white-space:nowrap;overflow:hidden}
 .ev.m{background:var(--h);color:#fff}
 .ev.t{background:#0f5ea8;color:#fff}
 .ev.r,.ev.rest{background:#8a8378;color:#fff}
-.ev.travel{background:#6a3d9a;color:#fff}
+.ev.travel{background:#6b4a2f;color:#fff}
 .ev.b,.ev.break{background:#5d5a54;color:#fff}
 .mrow{background:rgba(200,16,46,.08)}
 .ex{border:1px dashed var(--b);border-radius:12px;padding:10px;margin:10px 0}
