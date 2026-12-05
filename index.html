@@ -252,6 +252,24 @@ const fmt = s => { if (!s) return ""; const d = pd(s); return `${DAYNAMES[dowSat
 
 const AR_D="٠١٢٣٤٥٦٧٨٩";
 function arNum(x){ return String(x).replace(/[0-9]/g, d => AR_D[+d]); }
+
+/* ===== نص شاشة التعريف — عدّله من هنا فقط ===== */
+const INTRO_KEY = "stpp_intro_seen";
+const APP_INTRO = {
+  title: "مخطط التدريب الرياضي",
+  lead: "تطبيق واحد يبني خطة تدريب كرة القدم من الموسم الكامل حتى الوحدة الواحدة، ويحسب الحمل، ويشرح سبب كل خطوة.",
+  points: [
+    "يبني الخطة السنوية والدورات المتوسطة والصغرى من بيانات فريقك الحقيقية",
+    "يصمم الوحدة التدريبية من مكتبة تمارين مشروحة، ويحسب حملها ووقتها",
+    "يتابع اللاعبين والأحمال والتقارير، وفيه أكاديمية دروس ومحاكي قرارات"
+  ],
+  cta: "ابدأ",
+  reopen: "ما هذا التطبيق؟"
+};
+function showIntro() {
+  dlg(`<div class="intro"><h2 class="introt">${esc(APP_INTRO.title)}</h2><p class="introl">${esc(APP_INTRO.lead)}</p><ul class="introp">${APP_INTRO.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`, () => { try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) { } }, APP_INTRO.cta);
+  const dx = $("#dx"); if (dx) dx.remove();
+}
 function fixDates(){ document.querySelectorAll("input[type=date]").forEach(i => {
   i.lang = "ar-EG"; i.dir = "rtl";
   if (!i.dataset.arDate) { i.dataset.arDate = "1"; const s = document.createElement("div"); s.className = "muted small ardate"; i.insertAdjacentElement("afterend", s); i.addEventListener("change", () => { s.textContent = i.value ? fmt(i.value) : ""; }); }
@@ -352,8 +370,10 @@ function dlg(html, onOk, okText = "حفظ") {
   const d = $("#dlg"); d.innerHTML = `<form method="dialog" class="dlgbox"><div class="dlgbody">${html}</div><div class="row end"><button value="x" class="btn ghost" type="button" id="dx">إلغاء</button>${onOk ? `<button class="btn" id="dok" type="button">${okText}</button>` : ""}</div></form>`;
   $("#dx").onclick = () => d.close();
   if (onOk) $("#dok").onclick = () => { if (onOk(d) !== false) d.close(); };
+  arDigits(d); artLazy();
   d.showModal();
 }
+const iso = x => `<span class="iso">${x}</span>`;
 const formVal = (d, n) => { const e = d.querySelector(`[name="${n}"]`); return e ? (e.type === "checkbox" ? e.checked : e.value) : ""; };
 const opt = (arr, sel) => arr.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(sel) ? "selected" : ""}>${esc(l)}</option>`).join("");
 const needTeam = () => team() ? "" : `<div class="card warn">لا يوجد فريق نشط. <a href="#teams">أنشئ فريقًا أولًا</a>.</div>`;
@@ -457,7 +477,7 @@ function vHome() {
   const done = Object.keys(S.done).length, totalL = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
   return `${S.demo ? `<div class="card warn">الفريق المعروض الآن <b>فريق نموذجي</b> كامل (لاعبون، خطة، وحدات، أحمال، اختبارات) لتجربة كل قسم. عدّله كما تريد.<div style="margin-top:10px"><button class="btn sm ghost" data-act="clearDemo">امسحه وابدأ بفريقي</button></div></div>` : ""}${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
   <div class="card"><b>${t ? esc(ageWord(t.name)) : "بدون فريق"}</b>
-   <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div>${done ? `<div><b>${done} من ${totalL}</b>دروس مكتملة</div>` : ""}</div>
+   <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div>${done ? `<div><b>${iso(`${done} من ${totalL}`)}</b>دروس مكتملة</div>` : ""}</div>
    ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (${daysWord(diffD(today(), nm.date))})</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
   <div class="grid">${cards.map(c => `<a class="tile" href="#${c[0]}">${ico(c[0])}<div><b>${c[1]}</b><span>${c[2]}</span></div></a>`).join("")}</div>`;
 }
@@ -631,14 +651,14 @@ function vLoad() {
   const wk = {}; teamLoads().forEach(l => { const w = weekStart(l.date); wk[w] = (wk[w] || 0) + sRPE(l.min, l.rpe); });
   const wks = Object.keys(wk).sort(); const items = wks.map(w => ({ l: fmt(w).split(" ")[1].slice(0, 5), v: weeklyPlanned(w), v2: wk[w] }));
   const rows = wks.map((w, i) => { const prev = i ? wk[wks[i - 1]] : 0; return `<tr><td>${fmt(w)}</td><td>${weeklyPlanned(w)}</td><td>${wk[w]}</td><td>${prev ? Math.round((wk[w] - prev) / prev * 100) + "%" : "-"}</td></tr>`; }).join("");
-  return `<div class="card"><h3>حاسبة حمل الوحدة (مقياس الجهد المدرك)</h3><div class="row"><label>المدة (د)<input id="cm" type="number" value="${mn}" class="mini"></label><label>الجهد المدرك (من 0 إلى 10)<input id="cr" type="number" step="0.5" value="${r}" class="mini"></label></div><div class="big" id="cres">${mn} × ${r} = ${mn * r} وحدة حمل</div><div class="muted small" id="cresw">أي ${arWords(mn * r)} وحدة اعتبارية</div>
+  return `<div class="card"><h3>حاسبة حمل الوحدة (مقياس الجهد المدرك)</h3><div class="row"><label>المدة (د)<input id="cm" type="number" value="${mn}" class="mini"></label><label>الجهد المدرك (من 0 إلى 10)<input id="cr" type="number" step="0.5" value="${r}" class="mini"></label></div><div class="big" id="cres">${iso(`${mn} × ${r} = ${mn * r}`)} وحدة حمل</div><div class="muted small" id="cresw">أي ${arWords(mn * r)} وحدة اعتبارية</div>
    <div class="note">الطريقة: الحمل = مدة الوحدة بالدقائق × تقييم الجهد المدرك للوحدة. مثال: 90 × 6 = 540. هذه القيمة مؤشر متابعة، وليست تشخيصًا للإجهاد ولا وسيلة منفردة للتنبؤ بالإصابة. لا يعرض التطبيق ACWR لهذا السبب (<a href="#academy/l2-4">لماذا؟</a>).</div></div>
   <div class="card"><h3>تسجيل حمل وحدة</h3><div class="fgrid"><label>التاريخ<input type="date" id="ld" value="${today()}"></label><label>الوحدة (اختياري)<select id="ls">${opt([["", "لم تختر وحدة"], ...sl.map(s => [s.id, s.date + " " + (s.title || "")])], "")}</select></label><label>المدة (د)<input type="number" id="lm" value="90"></label><label>الجهد المدرك للفريق (من 0 إلى 10)<input type="number" step="0.5" id="lr"></label></div><div class="row"><button class="btn" data-act="addLoad">تسجيل حمل الفريق</button></div>
   ${tplayers().length ? `<hr><div class="muted">أو سجل الجهد المدرك لكل لاعب (اختياري):</div><div class="tscroll"><table class="t">${tplayers().map(p => `<tr><td>${esc(p.name)}</td><td><input class="mini prpe" data-p="${p.id}" type="number" step="0.5" min="0" max="10"></td></tr>`).join("")}</table></div><button class="btn sm" data-act="addPlayerLoads">تسجيل RPE اللاعبين (بالتاريخ والمدة أعلاه)</button>` : ""}</div>
   <div class="card"><h3>الحمل الأسبوعي: مخطط مقابل فعلي</h3>${barChart(items, { label: "مخطط مقابل فعلي" })}<table class="t"><tr><th>الأسبوع</th><th>مخطط (وحدة حمل)</th><th>فعلي AU</th><th>تغير نسبي عن السابق (وصفي)</th></tr>${rows}</table><div class="muted small">التغير النسبي وصفي فقط لتنبيهك لمراجعة الخطة، وليس حدًا آمنًا أو مؤشرًا للإصابة.</div></div>
   <div class="card"><h3>السجل</h3>${S.loads.filter(l => l.teamId === tid()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40).map(l => `<div class="row line"><span>${fmt(l.date)} · ${l.playerId ? esc((S.players.find(p => p.id === l.playerId) || {}).name || "؟") : "الفريق"} · ${l.min}د × ${l.rpe} = <b>${sRPE(l.min, l.rpe)}</b></span><button class="btn sm danger" data-act="delLoad" data-id="${l.id}">حذف</button></div>`).join("") || '<span class="muted">لا سجلات.</span>'}</div>`;
 }
-afterRender.load = () => { if (!$("#cm")) return; const f = () => { const el = $("#cres"); const v = sRPE($("#cm").value, $("#cr").value); el.textContent = `${num($("#cm").value)} × ${num($("#cr").value)} = ${v} وحدة حمل`; arDigits(el); const w = $("#cresw"); if (w) { w.textContent = "أي " + arWords(v) + " وحدة اعتبارية"; arDigits(w); } }; $("#cm").oninput = f; $("#cr").oninput = f; };
+afterRender.load = () => { if (!$("#cm")) return; const f = () => { const el = $("#cres"); const v = sRPE($("#cm").value, $("#cr").value); el.innerHTML = iso(`${num($("#cm").value)} × ${num($("#cr").value)} = ${v}`) + " وحدة حمل"; arDigits(el); const w = $("#cresw"); if (w) { w.textContent = "أي " + arWords(v) + " وحدة اعتبارية"; arDigits(w); } }; $("#cm").oninput = f; $("#cr").oninput = f; };
 
 /* ---------- Players ---------- */
 function flags(p) {
@@ -840,6 +860,7 @@ function vRefs() {
 function vSettings() {
   return `<div class="card muted small">التصميم الليلي ثابت (خلفية داكنة).</div>
   <div class="card"><h3>النسخ الاحتياطي</h3><div class="row wrap"><button class="btn" data-act="exportAll">تصدير نسخة JSON</button><label class="btn ghost">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="muted small">البيانات محفوظة على جهازك فقط (التخزين المحلي). امسح بيانات المتصفح أو التطبيق يحذفها، لذلك صدّر نسخة بانتظام.</div></div>
+  <div class="card"><h3>عن التطبيق</h3><button class="btn ghost" data-act="showIntro">${APP_INTRO.reopen}</button></div>
   <div class="card"><button class="btn danger" data-act="wipe">حذف كل البيانات</button></div>
   <div class="card muted small">مخطط التدريب الرياضي · إصدار 2.6 · يعمل دون اتصال بعد التحميل الأول.</div>`;
 }
@@ -876,7 +897,7 @@ const actions = {
   addPlayers: () => { const names = $("#pl").value.split("\n").map(x => x.trim()).filter(Boolean); if (!names.length) return toast("اكتب الأسماء"); names.forEach(n => S.players.push({ id: uid(), teamId: tid(), name: n, pos: "" })); save(); rerender(); toast("أُضيف " + names.length + " لاعب"); },
   editPlayer: (e, id) => { const p = S.players.find(x => x.id === id); dlg(`<label>الاسم<input name="n" value="${esc(p.name)}"></label><label>المركز<input name="p" value="${esc(p.pos || "")}"></label>`, d => { p.name = formVal(d, "n"); p.pos = formVal(d, "p"); save(); rerender(); }); },
   delPlayer: (e, id) => { if (!confirm("حذف اللاعب؟")) return; S.players = S.players.filter(p => p.id !== id); save(); rerender(); },
-  checkQuiz: (e, id) => { let L; LEVELS.forEach(l => l.lessons.forEach(x => { if (x.id === id) L = x; })); let ok = 0; L.q.forEach((q, qi) => { const c = document.querySelector(`input[name=q${qi}]:checked`); const r = $("#qr" + qi); if (!c) { r.textContent = "لم تجب"; return; } if (+c.value === q.a) { ok++; r.textContent = "إجابة صحيحة"; r.className = "qres ok"; } else { r.textContent = "الصحيح: " + q.o[q.a]; r.className = "qres bad"; } }); const pct = Math.round(ok / L.q.length * 100); S.quiz[id] = pct; if (pct >= 50) S.done[id] = true; save(); $("#qsum").textContent = pct + "%"; },
+  checkQuiz: (e, id) => { let L; LEVELS.forEach(l => l.lessons.forEach(x => { if (x.id === id) L = x; })); let ok = 0; L.q.forEach((q, qi) => { const c = document.querySelector(`input[name=q${qi}]:checked`); const r = $("#qr" + qi); if (!c) { r.textContent = "لم تجب"; return; } if (+c.value === q.a) { ok++; r.textContent = "إجابة صحيحة"; r.className = "qres ok"; } else { r.textContent = "الصحيح: " + q.o[q.a]; r.className = "qres bad"; } }); const pct = Math.round(ok / L.q.length * 100); S.quiz[id] = pct; if (pct >= 50) S.done[id] = true; save(); $("#qsum").textContent = pct + "%"; arDigits($("#qsum")); },
   /* annual */
   genPlan: () => {
     const start = $("#ps").value, end = $("#pe").value; if (!start || !end || end <= start) return toast("حدد تاريخي بداية ونهاية صحيحين");
@@ -946,7 +967,8 @@ const actions = {
   askBox: () => { const q = $("#aq").value.trim(); if (!q) return; chat.push({ r: "u", t: esc(q) }, { r: "a", t: answer(q) }); rerender(); },
   loadModel: () => { const s = newSession(); s.title = "نموذج: وحدة 80 دقيقة"; s.dur = 80; s.goal = "تمرير تحت الضغط"; [[1, "w1", 15], [2, "ps2", 20], [2, "ssg1", 35], [3, "mob1", 10]].forEach(([sec, id, mn]) => { const x = allEx().find(e => e.id === id); s.ex.push({ sec, name: x.name, goal: x.goal, min: mn, sets: 1, reps: "", rest: 0, area: x.area, equip: x.equip, n: x.n, rpe: x.rpe, notes: x.org, prog: x.prog, adapt: x.easy + " / " + x.hard }); }); curSession = s; location.hash = "#session"; },
   exportAll: () => saveFile("training-planner-backup-" + today() + ".json", "application/json", JSON.stringify(S), false),
-  wipe: () => { if (confirm("حذف كل البيانات نهائيًا؟") && confirm("تأكيد أخير: هل صدّرت نسخة احتياطية؟")) { localStorage.removeItem(KEY); load(); curSession = null; location.hash = "#home"; go(); } }
+  showIntro: () => { showIntro(); },
+    wipe: () => { if (confirm("حذف كل البيانات نهائيًا؟") && confirm("تأكيد أخير: هل صدّرت نسخة احتياطية؟")) { localStorage.removeItem(KEY); load(); curSession = null; location.hash = "#home"; go(); } }
 };
 function pickList(q) { q = q.toLowerCase(); return allEx().filter(e => !q || (e.name + e.cat).toLowerCase().includes(q)).map(e => `<div class="line"><button class="btn sm ghost" data-pick="${e.id}" type="button">${esc(e.name)} <small>(${esc(e.cat)}، ${e.min}د)</small></button></div>`).join(""); }
 function addExToSession(id, sec) { const x = allEx().find(e => e.id === id); if (!curSession) curSession = newSession(); curSession.ex.push({ sec, name: x.name, goal: x.goal, min: x.min, sets: 1, reps: "", rest: 0, area: x.area, equip: x.equip, n: x.n, rpe: x.rpe, notes: x.org, prog: x.prog, adapt: x.easy + " / " + x.hard }); if (route === "session") rerender(); }
@@ -962,6 +984,7 @@ function boot() {
   if (!S.active && S.teams[0]) S.active = S.teams[0].id;
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => { });
   go();
+  try { if (!localStorage.getItem(INTRO_KEY)) showIntro(); } catch (e) { }
 }
 const _save = save; save = function () { _save(); if (window.fillTeams) fillTeams(); };
 boot();
