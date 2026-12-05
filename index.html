@@ -251,6 +251,7 @@ const fmt = s => { if (!s) return ""; const d = pd(s); return `${DAYNAMES[dowSat
 const AR_D="٠١٢٣٤٥٦٧٨٩";
 function arNum(x){ return String(x).replace(/[0-9]/g, d => AR_D[+d]); }
 function fixDates(){ document.querySelectorAll("input[type=date]").forEach(i => { i.lang = "ar-EG"; i.dir = "rtl"; }); }
+function daysWord(n){ const w = ["اليوم","باقي يوم واحد","باقي يومان","باقي ثلاثة أيام","باقي أربعة أيام","باقي خمسة أيام","باقي ستة أيام","باقي سبعة أيام","باقي ثمانية أيام","باقي تسعة أيام","باقي عشرة أيام"]; return n >= 0 && n <= 10 ? w[n] : (n > 10 ? "باقي " + n + " يومًا" : "مضى " + (-n) + " يوم"); }
 function arDigits(root){
   if (!root) return;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode(n){
@@ -418,8 +419,8 @@ function vHome() {
   const done = Object.keys(S.done).length, totalL = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
   return `${S.demo ? `<div class="card warn">الفريق المعروض الآن <b>فريق نموذجي</b> كامل (لاعبون، خطة، وحدات، أحمال، اختبارات) لتجربة كل قسم. عدّله كما تريد، أو <button class="btn sm ghost" data-act="clearDemo">امسحه وابدأ بفريقي</button></div>` : ""}${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
   <div class="card"><b>${t ? esc(t.name) : "بدون فريق"}</b>${t ? ` <span class="muted">(${esc(t.age || "")})</span>` : ""}
-   <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div><div><b>${done}/${totalL}</b>دروس</div></div>
-   ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (بعد ${diffD(today(), nm.date)} يوم)</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
+   <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div><div><b>${done ? done + " من " + totalL : "لا يوجد"}</b>دروس مكتملة</div></div>
+   ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (${daysWord(diffD(today(), nm.date))})</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
   <div class="grid">${cards.map(c => `<a class="tile" href="#${c[0]}">${ico(c[0])}<div><b>${c[1]}</b><span>${c[2]}</span></div></a>`).join("")}</div>`;
 }
 
@@ -599,7 +600,7 @@ function vLoad() {
   <div class="card"><h3>الحمل الأسبوعي: مخطط مقابل فعلي</h3>${barChart(items, { label: "مخطط مقابل فعلي" })}<table class="t"><tr><th>الأسبوع</th><th>مخطط (وحدة حمل)</th><th>فعلي AU</th><th>تغير نسبي عن السابق (وصفي)</th></tr>${rows}</table><div class="muted small">التغير النسبي وصفي فقط لتنبيهك لمراجعة الخطة، وليس حدًا آمنًا أو مؤشرًا للإصابة.</div></div>
   <div class="card"><h3>السجل</h3>${S.loads.filter(l => l.teamId === tid()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40).map(l => `<div class="row line"><span>${fmt(l.date)} · ${l.playerId ? esc((S.players.find(p => p.id === l.playerId) || {}).name || "؟") : "الفريق"} · ${l.min}د × ${l.rpe} = <b>${sRPE(l.min, l.rpe)}</b></span><button class="btn sm danger" data-act="delLoad" data-id="${l.id}">حذف</button></div>`).join("") || '<span class="muted">لا سجلات.</span>'}</div>`;
 }
-afterRender.load = () => { if (!$("#cm")) return; const f = () => { $("#cres").textContent = `${num($("#cm").value)} × ${num($("#cr").value)} = ${sRPE($("#cm").value, $("#cr").value)} وحدة حمل`; }; $("#cm").oninput = f; $("#cr").oninput = f; };
+afterRender.load = () => { if (!$("#cm")) return; const f = () => { const el = $("#cres"); el.textContent = `${num($("#cm").value)} × ${num($("#cr").value)} = ${sRPE($("#cm").value, $("#cr").value)} وحدة حمل`; arDigits(el); }; $("#cm").oninput = f; $("#cr").oninput = f; };
 
 /* ---------- Players ---------- */
 function flags(p) {
