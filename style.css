@@ -126,4 +126,5 @@ details summary{cursor:pointer;color:var(--h)}
 .introp li{margin-bottom:8px}
 
 input,select,textarea{font-size:1.12rem}
-.dbtn{width:100%;text-align:right;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:1.05rem;color:var(--t);min-height:44px}
+.dbtn{width:100%;text-align:right;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:.92rem;color:var(--t);min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+label:has(> .dbtn){grid-column:1/-1}
