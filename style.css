@@ -56,7 +56,7 @@ label.chk{display:inline-flex;gap:6px;align-items:center;margin:4px 0 4px 10px}
 label.chk input,.opt input{width:auto;min-height:0;display:inline}
 .opt{display:block;padding:6px 0}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.mini{width:74px!important;padding:6px;min-height:36px}
+.mini{width:88px!important;padding:6px;min-height:40px}
 .stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .stats>div{flex:1;min-width:78px;text-align:center;background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:8px;font-size:.72rem;color:var(--m)}
 .stats b{display:block;font-size:1.15rem;color:var(--t);font-variant-numeric:tabular-nums}
@@ -94,7 +94,7 @@ svg.ic{width:10px;height:10px;vertical-align:-1px;margin-inline-end:3px}
 .ev.b,.ev.break{background:#5d5a54;color:#fff}
 .mrow{background:rgba(200,16,46,.08)}
 .ex{border:1px dashed var(--b);border-radius:12px;padding:10px;margin:10px 0}
-.big{font-size:1.3rem;font-weight:700;line-height:1.6;letter-spacing:.5px}
+.big{font-size:1.62rem;font-weight:800;line-height:1.5;letter-spacing:.5px}
 .chat{min-height:120px}
 .msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:92%}
 .msg.u{background:var(--h);color:#fff;margin-right:0;margin-left:auto}
@@ -124,3 +124,6 @@ details summary{cursor:pointer;color:var(--h)}
 .introl{color:var(--t);margin:0 0 12px}
 .introp{margin:0;padding-inline-start:18px;color:var(--t)}
 .introp li{margin-bottom:8px}
+
+input,select,textarea{font-size:1.12rem}
+.dbtn{width:100%;text-align:right;background:var(--c);border:1px solid var(--b);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:1.05rem;color:var(--t);min-height:44px}
