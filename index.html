@@ -1,9 +1,9 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1020"><title>SPORTS TRAINING PLANNER &amp; PERIODIZATION PRO</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><style>:root{--bg:#0f1626;--c:#18233a;--t:#eef1f7;--m:#9fb0c8;--p:#ffa726;--b:#2a3a57;--ok:#64b5f6;--bad:#ef5350;--h:#ef5350;--btn:#e65100}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1020"><title>مخطط التدريب الرياضي</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><style>:root{--bg:#0f1626;--c:#18233a;--t:#eef1f7;--m:#9fb0c8;--p:#ffa726;--b:#2a3a57;--ok:#64b5f6;--bad:#ef5350;--h:#ef5350;--btn:#e65100}
 body.dark{--bg:#0f1626}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif}
 header{position:sticky;top:0;z-index:20;background:var(--p);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px}
-header h1{font-size:16px;margin:0;flex:1}header select{max-width:110px;border-radius:6px;padding:4px;font-size:13px}
+#ht{flex:1;min-width:0}header h1{font-size:16px;margin:0}#brand{font-size:9.5px;line-height:1.1;color:#8d99b3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header select{max-width:110px;border-radius:6px;padding:4px;font-size:13px}
 #mbtn{background:none;border:0;color:#fff;font-size:24px;padding:0 6px}
 #menu{display:none;background:var(--c);border-bottom:1px solid var(--b);padding:6px;position:sticky;top:46px;z-index:19;max-height:70vh;overflow:auto}
 #menu.open{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -52,7 +52,7 @@ header{background:#0a1020!important;border-bottom:2px solid var(--btn)}header h1
 
 .stps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0}.stp{position:relative;background:#141c33;border:1px solid #2a3556;border-radius:10px;padding:6px}.stp .art{width:100%;height:auto;display:block}.stp .sn{position:absolute;top:6px;right:6px;background:#ef5350;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-weight:700;font-size:14px}.stp .st{padding:6px 4px 2px;font-size:14px}
 </style></head><body>
-<header><button id="mbtn" aria-label="القائمة">☰</button><h1 id="title">SPORTS TRAINING PLANNER</h1><select id="tsel" aria-label="الفريق النشط"></select></header>
+<header><button id="mbtn" aria-label="القائمة">☰</button><div id="ht"><h1 id="title">الرئيسية</h1><div id="brand">مخطط التدريب الرياضي</div></div><select id="tsel" aria-label="الفريق النشط"></select></header>
 <div id="menu"><nav id="nav"></nav></div><main id="main"></main><dialog id="dlg"></dialog><div id="toast"></div>
 <script>/* ===== Static knowledge data. Citations are limited to papers whose titles/venues were checked against PubMed/DOI on 2026-12-03. ===== */
 const REVIEWED = "2026-12-03";
@@ -123,12 +123,12 @@ const LEVELS = [
    ex:"مثال: ركضات سرعة قصيرة تحتاج راحة كافية لتبقى الجودة عالية، أما لعبة مصغرة طويلة فراحتها أقل ويكون هدفها مختلفًا.",
    task:"تطبيق: في مصمم الوحدة ضع تمرينًا بمجموعات وراحة واترك التطبيق يحسب الزمن.",
    q:[{q:"الكثافة تعني:",o:["العلاقة بين العمل والراحة","عدد اللاعبين","طول الملعب"],a:0}], refs:["impellizzeri2019"]},
-  {id:"l2-3", title:"Session RPE: حساب الحمل وحدوده",
+  {id:"l2-3", title:"حمل الوحدة (Session RPE): حساب الحمل وحدوده",
    body:["القانون: الحمل = مدة الوحدة بالدقائق × تقييم الجهد المدرك للوحدة (RPE).","الطريقة الأصلية تستخدم مقياس 0-10 ويُسأل اللاعب بعد نهاية الحصة بحوالي 30 دقيقة: 'ما مدى صعوبة الحصة ككل؟'.","الناتج وحدات اعتباطية (AU). هو مؤشر متابعة وليس تشخيصًا للإجهاد ولا أداة منفردة للتنبؤ بالإصابة.","حدوده: يتأثر بالمزاج والتجارب السابقة وبفهم اللاعب للمقياس. الأطفال يحتاجون شرحًا مبسطًا للمقياس."],
    ex:"مثال: حصة 90 دقيقة وتقييم 6 = 540 وحدة. حصة 60 دقيقة وتقييم 8 = 480 وحدة.",
    task:"تطبيق: استخدم الحاسبة في صفحة الأحمال.",
    q:[{q:"حمل حصة 75 دقيقة بتقييم 5؟",o:["375","80","15"],a:0},{q:"هل Session RPE تشخيص للإجهاد؟",o:["نعم","لا، هو مؤشر متابعة"],a:1}], refs:["foster2001","haddad2017"]},
-  {id:"l2-4", title:"لماذا لا يعرض التطبيق ACWR؟",
+  {id:"l2-4", title:"لماذا لا يعرض التطبيق نسبة الحمل الحاد إلى المزمن (ACWR)؟",
    body:["نسبة الحمل الحاد إلى المزمن (ACWR) انتشرت كمؤشر للإصابة، لكن أبحاثًا نقدية أوضحت مشكلات مفاهيمية وإحصائية في استخدامها كأداة تنبؤ.","لذلك يقدم التطبيق فقط مجاميع أسبوعية وتغيرًا نسبيًا وصفيًا بين الأسابيع، ويترك التقدير للمدرب.","بيان اللجنة الأولمبية يشير إلى أن العلاقة بين الحمل والإصابة معقدة، وأن التدرج في الحمل وقاعدة بدنية جيدة مهمان."],
    ex:"مثال: قفزة كبيرة في حمل أسبوع مقارنة بسابقه تستحق مراجعة الخطة وسؤال اللاعبين، وليست نتيجة مضمونة للإصابة.",
    task:"تطبيق: راجع جدول الأسابيع في صفحة الأحمال.",
@@ -172,7 +172,7 @@ const EXERCISES = [
  X("pw1","القدرة العضلية","قفزات منخفضة الشدة (فوق خط، فوق علامة)","تنمية القدرة على الدفع والارتداد","من 10 سنوات بإشراف","أقماع صغيرة","10×10 م","مجموعات",8,"قفزات قصيرة مع هبوط ناعم.",["قفز للأمام مع هبوط على القدمين","قفز جانبي فوق خط","هبوط ثابت ثم تكرار"],["هبوط صلب","تكرارات كثيرة تحت التعب"],"إضافة ارتفاع بسيط بحذر","قفز على الأرض بلا ارتفاع","قفزة على قدم واحدة بإشراف",6),
  X("en1","التحمل","لعب مستمر بتقسيمات (3×6 دقائق)","تحمل خاص بالمباراة","من 12 سنة","كرات، أقماع","40×30 م","فريقان",18,"لعبة مصغرة متواصلة بفترات زمنية قصيرة وراحة بينها.",["لعب 6 دقائق","راحة 2 دقيقة","تكرار 3 مرات"],["شدة منخفضة جدًا بلا هدف"],"زيادة الزمن أو تقليل الراحة","تقليل المجموعة","تقليل المساحة لزيادة الجهد",7),
  X("ag1","الرشاقة","مسار أقماع متعدد الاتجاهات","رشاقة وتنسيق القدمين","من 8 سنوات","6-8 أقماع","10×10 م","طابور",6,"أقماع على شكل زجزاج ودوائر.",["جري بين الأقماع","لمس القمع بيد","الخروج بتسارع"],["الاقتراب من القمع بخطوات كبيرة"],"إضافة كرة","تباعد الأقماع","إضافة مهمة ذهنية",5),
- X("cod1","تغيير الاتجاه","شكل T (T-drill)","تغيير الاتجاه والتسارع","من 11 سنة","4 أقماع","10×10 م","طابور",6,"أربعة أقماع على شكل T.",["جري للأمام","خطوات جانبية للقمع الأيمن","للقمع الأيسر","العودة للخلف"],["رفع الجسم أثناء الدوران"],"زيادة السرعة تدريجيًا","مسافات أقصر","إضافة تمريرة في النهاية",6),
+ X("cod1","تغيير الاتجاه","شكل T (تمرين T)","تغيير الاتجاه والتسارع","من 11 سنة","4 أقماع","10×10 م","طابور",6,"أربعة أقماع على شكل T.",["جري للأمام","خطوات جانبية للقمع الأيمن","للقمع الأيسر","العودة للخلف"],["رفع الجسم أثناء الدوران"],"زيادة السرعة تدريجيًا","مسافات أقصر","إضافة تمريرة في النهاية",6),
  X("bal1","التوازن","وقوف على قدم واحدة مع الكرة","التوازن الساكن والمتحرك","كل الأعمار","كرات","5×5 م","أزواج",5,"كل لاعب على قدم واحدة ويمرر الكرة للزميل.",["وقوف على قدم","ثبات ثم تمرير","تبديل القدم"],["الإسراع على حساب الثبات"],"عين مغلقة أو سطح غير مستقر","استخدام الزميل للدعم","رمي الكرة والتقاطها",3),
  X("co1","التوافق","سلم التوافق / بدائل بالأقماع","التوافق وسرعة القدمين","من 8 سنوات","سلم أو خطوط","10 م","طابور",6,"أنماط خطوات قصيرة.",["خطوة داخل كل مربع","خطوتان","جانبي","تبادل القدمين"],["النظر للقدمين طوال الوقت"],"زيادة السرعة والتعقيد","خطوات أبطأ","إضافة كرة",4),
  X("mob1","المرونة والحركة","تمارين حركية وتمدد مضبوط بعد الحصة","تهدئة وتحسين المدى الحركي","كل الأعمار","بدون","10×10 م","كل الفريق",6,"دائرة أو صفوف.",["تمدد خفيف 20-30 ثانية","تنفس عميق","أمامي الفخذ، خلفي الفخذ، الساق"],["تمدد مؤلم"],"تغيير الأوضاع","أوضاع أسهل","—",2),
@@ -391,7 +391,7 @@ const ROUTES = {
 let route = "home", arg = "";
 function go() {
   const h = (location.hash || "#home").slice(1).split("/"); route = ROUTES[h[0]] ? h[0] : "home"; arg = decodeURIComponent(h.slice(1).join("/") || "");
-  document.title = "SPORTS TRAINING PLANNER & PERIODIZATION PRO";
+  document.title = "مخطط التدريب الرياضي";
   $("#title").textContent = ROUTES[route][0];
   $("#main").innerHTML = ROUTES[route][1]();
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + route));
@@ -435,7 +435,7 @@ const ico = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || '<
 
 function vHome() {
   const t = team(); const nm = tmatches().filter(m => m.date >= today())[0];
-  const cards = [["academy", "الأكاديمية التعليمية", "4 مستويات ودروس واختبارات"], ["annual", "الخطة السنوية", "موسم كامل وكتل قابلة للتعديل"], ["meso", "الدورة المتوسطة", "تصميم عدة أسابيع"], ["micro", "الدورة الصغرى", "الأسبوع التدريبي ونماذجه"], ["session", "مصمم الوحدة", "بناء الحصة بحساب الزمن"], ["library", "مكتبة التمارين", "تمارين قابلة للإضافة للوحدات"], ["load", "إدارة الأحمال", "Session RPE ومخططات"], ["players", "متابعة اللاعبين", "حضور وتعب ونوم وألم"], ["calendar", "تقويم المباريات", "مباريات وراحة وسفر"], ["sim", "المحاكي", "7 حالات عملية"], ["reports", "التقارير", "PDF و CSV"], ["assistant", "مساعد التخطيط", "قاعدة معرفة وأدوات محلية"], ["football", "تخطيط كرة القدم", "مكونات وحدات نموذجية"], ["youth", "البراعم والناشئين", "قوالب حسب المرحلة"], ["refs", "المراجع", "مصادر موثقة وتاريخ المراجعة"]];
+  const cards = [["academy", "الأكاديمية التعليمية", "5 مستويات ودروس واختبارات"], ["annual", "الخطة السنوية", "موسم كامل وكتل قابلة للتعديل"], ["meso", "الدورة المتوسطة", "تصميم عدة أسابيع"], ["micro", "الدورة الصغرى", "الأسبوع التدريبي ونماذجه"], ["session", "مصمم الوحدة", "بناء الحصة بحساب الزمن"], ["library", "مكتبة التمارين", "تمارين قابلة للإضافة للوحدات"], ["load", "إدارة الأحمال", "حمل الوحدة ومخططات"], ["players", "متابعة اللاعبين", "حضور وتعب ونوم وألم"], ["calendar", "تقويم المباريات", "مباريات وراحة وسفر"], ["sim", "المحاكي", "7 حالات عملية"], ["reports", "التقارير", "تقارير وطباعة"], ["assistant", "مساعد التخطيط", "قاعدة معرفة وأدوات محلية"], ["football", "تخطيط كرة القدم", "مكونات وحدات نموذجية"], ["youth", "البراعم والناشئين", "قوالب حسب المرحلة"], ["refs", "المراجع", "مصادر موثقة وتاريخ المراجعة"]];
   const done = Object.keys(S.done).length, totalL = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
   return `${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
   <div class="card"><b>${t ? esc(t.name) : "بدون فريق"}</b>${t ? ` <span class="muted">(${esc(t.age || "")})</span>` : ""}
@@ -539,7 +539,7 @@ function vMeso() {
    <div class="row"><button class="btn" data-act="saveMeso" data-id="${bid}">حفظ البيانات</button></div></div>
    <div class="card"><h3>توزيع الحمل عبر الأسابيع</h3><div class="muted">الحمل المخطط للأسبوع = عدد الوحدات × المدة × شدة الجهد المستهدفة (وحدات اعتباطية AU). عدّل كل أسبوع بشكل مستقل. الأعمدة الخضراء أسابيع عادية، الزرقاء أسابيع استشفاء.</div>
    ${barChart(items, { label: "الحمل الأسبوعي" })}
-   <div class="tscroll"><table class="t"><tr><th>الأسبوع</th><th>التاريخ</th><th>وحدات</th><th>دقائق/وحدة</th><th>RPE</th><th>استشفاء</th><th>AU مخطط</th><th>فعلي</th><th>ملاحظة</th></tr>
+   <div class="tscroll"><table class="t"><tr><th>الأسبوع</th><th>التاريخ</th><th>وحدات</th><th>دقائق/وحدة</th><th>الجهد المدرك</th><th>استشفاء</th><th>مخطط (وحدة حمل)</th><th>فعلي</th><th>ملاحظة</th></tr>
    ${m.weeks.map((w, i) => { const ws = addD(b.start, i * 7); return `<tr><td>${i + 1}</td><td>${fmt(ws)}</td><td><input class="mini mw" data-i="${i}" data-k="sess" type="number" value="${w.sess}"></td><td><input class="mini mw" data-i="${i}" data-k="min" type="number" value="${w.min}"></td><td><input class="mini mw" data-i="${i}" data-k="rpe" type="number" step="0.5" value="${w.rpe}"></td><td><input class="mw" data-i="${i}" data-k="rec" type="checkbox" ${w.rec ? "checked" : ""}></td><td>${Math.round(w.sess * w.min * w.rpe)}</td><td>${weeklyActual(weekStart(ws)) || "-"}</td><td><input class="mw" data-i="${i}" data-k="note" value="${esc(w.note)}"></td></tr>`; }).join("")}</table></div>
    <div class="row"><button class="btn sm" data-act="mesoPattern" data-id="${bid}">اقتراح تموج 3+1 كنموذج تعليمي</button></div><div class="muted small">النموذج 3+1 مجرد مثال (3 أسابيع تصاعد ثم أسبوع تخفيف). غير ملزم.</div></div>`;
 }
@@ -564,8 +564,8 @@ function vMicro() {
   const prev = weeklyPlanned(addD(ws, -7));
   return `<div class="card"><div class="row"><button class="btn sm" data-act="wk" data-n="-7">الأسبوع السابق</button><b>أسبوع ${fmt(ws)}</b><button class="btn sm" data-act="wk" data-n="7">الأسبوع التالي</button><input type="date" id="wkd" value="${ws}"></div>
    <div class="muted">استخدم نموذجًا تعليميًا ثم عدّله. النماذج لا تعتبر وصفة ثابتة، اقرأ منطق كل نموذج وحدوده في الأسفل.</div><div class="row wrap">${models}</div><div class="muted">قوالب الناشئين:</div><div class="row wrap">${yb}</div><button class="btn sm ghost" data-act="linkMatches" data-ws="${ws}">وضع المباريات المسجلة في الجدول</button></div>
-   <div class="card tscroll"><table class="t"><tr><th>اليوم</th><th>النوع</th><th>الهدف</th><th>دقائق</th><th>RPE مستهدف</th><th>AU</th><th>المكونات</th></tr>${rows.join("")}</table></div>
-   <div class="card"><h3>توزيع الأسبوع</h3>${barChart(items, { label: "توزيع الحمل اليومي" })}<div class="stats"><div><b>${tot}</b>AU مخطط</div><div><b>${act}</b>AU فعلي</div><div><b>${prev ? Math.round((tot - prev) / prev * 100) + "%" : "-"}</b>تغير عن الأسبوع السابق (وصفي فقط)</div></div></div>
+   <div class="card tscroll"><table class="t"><tr><th>اليوم</th><th>النوع</th><th>الهدف</th><th>دقائق</th><th>الجهد المستهدف</th><th>وحدة حمل</th><th>المكونات</th></tr>${rows.join("")}</table></div>
+   <div class="card"><h3>توزيع الأسبوع</h3>${barChart(items, { label: "توزيع الحمل اليومي" })}<div class="stats"><div><b>${tot}</b>وحدة حمل مخطط</div><div><b>${act}</b>وحدة حمل فعلي</div><div><b>${prev ? Math.round((tot - prev) / prev * 100) + "%" : "-"}</b>تغير عن الأسبوع السابق (وصفي فقط)</div></div></div>
    <div class="card"><h3>منطق النماذج وحدودها</h3>${WEEK_MODELS.map(m => `<p><b>${m.name}:</b> ${m.why} <span class="muted">الحدود: ${m.limits}</span></p>`).join("")}</div>`;
 }
 
@@ -613,14 +613,14 @@ function vLoad() {
   const wk = {}; teamLoads().forEach(l => { const w = weekStart(l.date); wk[w] = (wk[w] || 0) + sRPE(l.min, l.rpe); });
   const wks = Object.keys(wk).sort(); const items = wks.map(w => ({ l: fmt(w).split(" ")[1].slice(0, 5), v: weeklyPlanned(w), v2: wk[w] }));
   const rows = wks.map((w, i) => { const prev = i ? wk[wks[i - 1]] : 0; return `<tr><td>${fmt(w)}</td><td>${weeklyPlanned(w)}</td><td>${wk[w]}</td><td>${prev ? Math.round((wk[w] - prev) / prev * 100) + "%" : "-"}</td></tr>`; }).join("");
-  return `<div class="card"><h3>حاسبة Session RPE</h3><div class="row"><label>المدة (د)<input id="cm" type="number" value="${mn}" class="mini"></label><label>RPE (0-10)<input id="cr" type="number" step="0.5" value="${r}" class="mini"></label></div><div class="big" id="cres">${mn} × ${r} = ${mn * r} وحدة (AU)</div>
+  return `<div class="card"><h3>حاسبة حمل الوحدة (Session RPE)</h3><div class="row"><label>المدة (د)<input id="cm" type="number" value="${mn}" class="mini"></label><label>الجهد المدرك (0-10)<input id="cr" type="number" step="0.5" value="${r}" class="mini"></label></div><div class="big" id="cres">${mn} × ${r} = ${mn * r} وحدة حمل</div>
    <div class="note">الطريقة: الحمل = مدة الوحدة بالدقائق × تقييم الجهد المدرك للوحدة. مثال: 90 × 6 = 540. هذه القيمة مؤشر متابعة، وليست تشخيصًا للإجهاد ولا وسيلة منفردة للتنبؤ بالإصابة. لا يعرض التطبيق ACWR لهذا السبب (<a href="#academy/l2-4">لماذا؟</a>).</div></div>
-  <div class="card"><h3>تسجيل حمل وحدة</h3><div class="fgrid"><label>التاريخ<input type="date" id="ld" value="${today()}"></label><label>الوحدة (اختياري)<select id="ls">${opt([["", "-"], ...sl.map(s => [s.id, s.date + " " + (s.title || "")])], "")}</select></label><label>المدة (د)<input type="number" id="lm" value="90"></label><label>RPE للفريق (0-10)<input type="number" step="0.5" id="lr"></label></div><div class="row"><button class="btn" data-act="addLoad">تسجيل حمل الفريق</button></div>
-  ${tplayers().length ? `<hr><div class="muted">أو سجل RPE لكل لاعب (اختياري):</div><div class="tscroll"><table class="t">${tplayers().map(p => `<tr><td>${esc(p.name)}</td><td><input class="mini prpe" data-p="${p.id}" type="number" step="0.5" min="0" max="10"></td></tr>`).join("")}</table></div><button class="btn sm" data-act="addPlayerLoads">تسجيل RPE اللاعبين (بالتاريخ والمدة أعلاه)</button>` : ""}</div>
-  <div class="card"><h3>الحمل الأسبوعي: مخطط مقابل فعلي</h3>${barChart(items, { label: "مخطط مقابل فعلي" })}<table class="t"><tr><th>الأسبوع</th><th>مخطط AU</th><th>فعلي AU</th><th>تغير نسبي عن السابق (وصفي)</th></tr>${rows}</table><div class="muted small">التغير النسبي وصفي فقط لتنبيهك لمراجعة الخطة، وليس حدًا آمنًا أو مؤشرًا للإصابة.</div></div>
+  <div class="card"><h3>تسجيل حمل وحدة</h3><div class="fgrid"><label>التاريخ<input type="date" id="ld" value="${today()}"></label><label>الوحدة (اختياري)<select id="ls">${opt([["", "-"], ...sl.map(s => [s.id, s.date + " " + (s.title || "")])], "")}</select></label><label>المدة (د)<input type="number" id="lm" value="90"></label><label>الجهد المدرك للفريق (0-10)<input type="number" step="0.5" id="lr"></label></div><div class="row"><button class="btn" data-act="addLoad">تسجيل حمل الفريق</button></div>
+  ${tplayers().length ? `<hr><div class="muted">أو سجل الجهد المدرك لكل لاعب (اختياري):</div><div class="tscroll"><table class="t">${tplayers().map(p => `<tr><td>${esc(p.name)}</td><td><input class="mini prpe" data-p="${p.id}" type="number" step="0.5" min="0" max="10"></td></tr>`).join("")}</table></div><button class="btn sm" data-act="addPlayerLoads">تسجيل RPE اللاعبين (بالتاريخ والمدة أعلاه)</button>` : ""}</div>
+  <div class="card"><h3>الحمل الأسبوعي: مخطط مقابل فعلي</h3>${barChart(items, { label: "مخطط مقابل فعلي" })}<table class="t"><tr><th>الأسبوع</th><th>مخطط (وحدة حمل)</th><th>فعلي AU</th><th>تغير نسبي عن السابق (وصفي)</th></tr>${rows}</table><div class="muted small">التغير النسبي وصفي فقط لتنبيهك لمراجعة الخطة، وليس حدًا آمنًا أو مؤشرًا للإصابة.</div></div>
   <div class="card"><h3>السجل</h3>${S.loads.filter(l => l.teamId === tid()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40).map(l => `<div class="row line"><span>${fmt(l.date)} · ${l.playerId ? esc((S.players.find(p => p.id === l.playerId) || {}).name || "؟") : "الفريق"} · ${l.min}د × ${l.rpe} = <b>${sRPE(l.min, l.rpe)}</b></span><button class="btn sm danger" data-act="delLoad" data-id="${l.id}">حذف</button></div>`).join("") || '<span class="muted">لا سجلات.</span>'}</div>`;
 }
-afterRender.load = () => { if (!$("#cm")) return; const f = () => { $("#cres").textContent = `${num($("#cm").value)} × ${num($("#cr").value)} = ${sRPE($("#cm").value, $("#cr").value)} وحدة (AU)`; }; $("#cm").oninput = f; $("#cr").oninput = f; };
+afterRender.load = () => { if (!$("#cm")) return; const f = () => { $("#cres").textContent = `${num($("#cm").value)} × ${num($("#cr").value)} = ${sRPE($("#cm").value, $("#cr").value)} وحدة حمل`; }; $("#cm").oninput = f; $("#cr").oninput = f; };
 
 /* ---------- Players ---------- */
 function flags(p) {
@@ -698,7 +698,7 @@ function vSim() {
   if (!simS) return SCEN.map(s => `<div class="card"><b>${s.name}</b><div class="muted">${s.info}</div><button class="btn sm" data-act="simStart" data-id="${s.id}">ابدأ الحالة</button>${S.sims[s.id] ? `<span class="chip">آخر محاولة: ${S.sims[s.id]} ملاحظات</span>` : ""}</div>`).join("") + `<div class="muted small">المحاكي تعليمي. التحليل يعتمد على قواعد تدريبية عامة، وليس حكمًا نهائيًا على خطتك.</div>`;
   const sc = SCEN.find(x => x.id === simS.id);
   const rows = DAYNAMES.map((d, i) => { const v = simS.days[i]; const isM = sc.match.includes(i); const av = sc.avail.includes(i) || isM; return `<tr><td>${d}${isM ? " ⚽" : ""}</td><td><select class="sd" data-i="${i}" ${isM ? "disabled" : ""}>${opt(isM ? [["M", "مباراة"]] : [["R", "راحة"], ["V", "استشفاء"], ["T", "تدريب"]], isM ? "M" : v.type)}</select></td><td><input class="mini sd" data-i="${i}" data-k="min" type="number" value="${v.min}" ${isM || v.type === "R" ? "disabled" : ""}></td><td><input class="mini sd" data-i="${i}" data-k="rpe" type="number" step="0.5" value="${v.rpe}" ${isM || v.type === "R" ? "disabled" : ""}></td><td>${sRPE(v.min, v.rpe)}</td></tr>`; }).join("");
-  return `<a href="#sim" data-act="simBack">رجوع</a><div class="card"><h3>${sc.name}</h3><div class="muted">${sc.info}${sc.note ? "<br>" + sc.note : ""}</div><div>اكتب خطتك للأسبوع (السبت-الجمعة): وزع الوحدات والأحمال.</div><div class="tscroll"><table class="t"><tr><th>اليوم</th><th>النوع</th><th>دقائق</th><th>RPE</th><th>AU</th></tr>${rows}</table></div><button class="btn" data-act="simAnalyze">حلل اختياراتي</button></div><div id="simres"></div>`;
+  return `<a href="#sim" data-act="simBack">رجوع</a><div class="card"><h3>${sc.name}</h3><div class="muted">${sc.info}${sc.note ? "<br>" + sc.note : ""}</div><div>اكتب خطتك للأسبوع (السبت-الجمعة): وزع الوحدات والأحمال.</div><div class="tscroll"><table class="t"><tr><th>اليوم</th><th>النوع</th><th>دقائق</th><th>الجهد المدرك</th><th>AU</th></tr>${rows}</table></div><button class="btn" data-act="simAnalyze">حلل اختياراتي</button></div><div id="simres"></div>`;
 }
 function simAnalyze() {
   const sc = SCEN.find(x => x.id === simS.id); const d = simS.days; const good = [], bad = []; let tot = 0;
@@ -725,7 +725,7 @@ function simAnalyze() {
   const alt = sc.match.length ? WEEK_MODELS[sc.match.length >= 2 ? 1 : 0] : (sc.id === "s4" ? WEEK_MODELS[3] : (sc.id === "s7" ? null : WEEK_MODELS[2]));
   S.sims[sc.id] = bad.length; save();
   const youth = sc.id === "s7" ? YOUTH[1] : null;
-  $("#simres").innerHTML = `<div class="card"><h3>التحليل</h3><div class="stats"><div><b>${tot}</b>AU أسبوعي</div></div><h4>المميزات</h4>${good.map(x => `<div class="note ok">✓ ${x}</div>`).join("") || '<div class="muted">لا نقاط قوة واضحة.</div>'}<h4>العيوب والمراجعات</h4>${bad.map(x => `<div class="note bad">! ${x}</div>`).join("") || '<div class="muted">لا ملاحظات.</div>'}
+  $("#simres").innerHTML = `<div class="card"><h3>التحليل</h3><div class="stats"><div><b>${tot}</b>وحدة حمل أسبوعية</div></div><h4>المميزات</h4>${good.map(x => `<div class="note ok">✓ ${x}</div>`).join("") || '<div class="muted">لا نقاط قوة واضحة.</div>'}<h4>العيوب والمراجعات</h4>${bad.map(x => `<div class="note bad">! ${x}</div>`).join("") || '<div class="muted">لا ملاحظات.</div>'}
   <h4>نموذج بديل تعليمي</h4>${alt ? `<p><b>${alt.name}</b>: ${alt.why}</p><div class="tscroll"><table class="t">${alt.days.map((x, i) => `<tr><td>${DAYNAMES[i]}</td><td>${DTN[x[0]]}</td><td>${x[1]}د</td><td>RPE ${x[2]}</td><td>${x[3]}</td></tr>`).join("")}</table></div><div class="muted small">${alt.limits}</div>` : ""}${youth ? `<p><b>${youth.name}</b>: ${youth.focus}</p><ul>${youth.rec.map(r => `<li>${r}</li>`).join("")}</ul>` : ""}
   <div class="muted small">تحليل تعليمي بقواعد عامة. لا يعتبر وصفة علمية لفريقك.</div></div>`;
 }
@@ -751,21 +751,21 @@ function vReports() {
 let chat = [];
 function vAssistant() {
   return `<div class="card note">مساعد محلي يعمل بدون إنترنت. ليس ذكاءً اصطناعيًا: يعتمد على قاعدة المعرفة وقواعد التخطيط وبياناتك. يوضح افتراضاته والمعلومات الناقصة، ولا يقدم وصفة علمية مؤكدة.</div>
-  <div class="row wrap">${["اشرح مبدأ الحمل والتكيف", "اشرح Session RPE", "اقترح هيكل خطة", "راجع زمن وحدتي", "راجع بياناتي", "اقترح تعديلات", "أعطني مثالًا تعليميًا"].map(x => `<button class="btn sm ghost" data-act="ask" data-q="${x}">${x}</button>`).join("")}</div>
+  <div class="row wrap">${["اشرح مبدأ الحمل والتكيف", "اشرح حمل الوحدة", "اقترح هيكل خطة", "راجع زمن وحدتي", "راجع بياناتي", "اقترح تعديلات", "أعطني مثالًا تعليميًا"].map(x => `<button class="btn sm ghost" data-act="ask" data-q="${x}">${x}</button>`).join("")}</div>
   <div class="card chat" id="chat">${chat.map(m => `<div class="msg ${m.r}">${m.t}</div>`).join("") || '<div class="muted">اسأل عن مبدأ، مصطلح، حمل (اكتب: حمل 90 6)، أو اطلب هيكل خطة.</div>'}</div>
   <div class="row"><input id="aq" placeholder="اكتب سؤالك" style="flex:1"><button class="btn" data-act="askBox">إرسال</button></div>`;
 }
 function answer(q) {
   q = normDigits(q).trim(); const ql = q.toLowerCase();
   let m = ql.match(/(?:حمل|load)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)/);
-  if (m) return `الحمل = ${m[1]} × ${m[2]} = <b>${sRPE(m[1], m[2])}</b> وحدة (AU).<br>افتراضي: ${m[1]} دقيقة مدة الوحدة و ${m[2]} تقييم الجهد المدرك للوحدة (0-10). هو مؤشر متابعة وليس تشخيصًا.`;
+  if (m) return `الحمل = ${m[1]} × ${m[2]} = <b>${sRPE(m[1], m[2])}</b> وحدة حمل.<br>افتراضي: ${m[1]} دقيقة مدة الوحدة و ${m[2]} تقييم الجهد المدرك للوحدة (0-10). هو مؤشر متابعة وليس تشخيصًا.`;
   if (/acwr|نسبة الحمل الحاد/.test(ql)) return "لا يعرض التطبيق ACWR لأن هناك نقدًا علميًا لاستخدامه كمتنبئ بالإصابة (Impellizzeri 2020). استخدم مجاميع أسبوعية وتغيرًا وصفيًا واسأل اللاعبين.";
   if (/زمن|مدة|راجع.*وحد|وحدتي/.test(ql)) { const s = curSession || tsessions().slice(-1)[0]; if (!s) return "لا توجد وحدة محفوظة. أنشئ وحدة في مصمم الوحدة أولًا. المعلومة الناقصة: الوحدة."; const st = sessionTime(s), df = st.tot - num(s.dur); const nts = []; if (Math.abs(df) >= 0.5) nts.push(`الزمن المحسوب ${st.tot} د ويختلف عن المخطط ${s.dur} د بفرق ${Math.round(df * 10) / 10} د.`); [1, 2, 3].forEach(k => { if (!(st.per[k] > 0)) nts.push(`لا يوجد محتوى في الجزء ${["", "التمهيدي", "الرئيسي", "الختامي"][k]}.`); }); if (!s.goal) nts.push("لم تكتب هدفًا للوحدة."); const first = (s.ex || [])[0]; if ((s.ex || []).some(e => e.sec === 2 && num(e.rpe) >= 8) && !(s.ex || []).some(e => e.sec === 3)) nts.push("وحدة شديدة بلا جزء ختامي للتهدئة."); return `مراجعة وحدة "${esc(s.title || s.date)}":<br>` + (nts.length ? nts.map(x => "• " + x).join("<br>") : "لا ملاحظات واضحة. الأزمنة متسقة.") + `<br><small>افتراض: الراحة بين المجموعات مسجلة بالدقائق.</small>`; }
   if (/راجع.*بيان|حلل.*بيان|تعديل|اقترح تعديلات/.test(ql)) {
     if (!team()) return "لا يوجد فريق نشط. المعلومة الناقصة: الفريق."; const out = []; const ps = tplayers(); const sl = tsessions();
     if (!plan()) out.push("لا توجد خطة سنوية للفريق."); if (!ps.length) out.push("لم تضف لاعبين.");
     const wk = {}; teamLoads().forEach(l => { const w = weekStart(l.date); wk[w] = (wk[w] || 0) + sRPE(l.min, l.rpe); });
-    Object.keys(wk).sort().forEach(w => { const pl = weeklyPlanned(w); if (pl && Math.abs(wk[w] - pl) / pl > 0.25) out.push(`أسبوع ${fmt(w)}: الفعلي ${wk[w]} AU مقابل المخطط ${pl} AU (فرق ${Math.round((wk[w] - pl) / pl * 100)}%). راجع سبب الفرق قبل تعديل الأسابيع التالية.`); });
+    Object.keys(wk).sort().forEach(w => { const pl = weeklyPlanned(w); if (pl && Math.abs(wk[w] - pl) / pl > 0.25) out.push(`أسبوع ${fmt(w)}: الفعلي ${wk[w]} وحدة حمل مقابل المخطط ${pl} وحدة حمل (فرق ${Math.round((wk[w] - pl) / pl * 100)}%). راجع سبب الفرق قبل تعديل الأسابيع التالية.`); });
     sl.slice(-5).forEach(s => { const df = sessionTime(s).tot - num(s.dur); if (Math.abs(df) >= 5) out.push(`وحدة ${s.date}: فرق زمن ${Math.round(df)} د بين المحسوب والمخطط.`); });
     ps.forEach(p => flags(p).forEach(f => out.push(`${esc(p.name)}: ${f} (يستحق المراجعة).`)));
     const sessWithAtt = sl.filter(s => S.att[s.id]); if (sessWithAtt.length) { const tot = sessWithAtt.reduce((a, s) => a + Object.values(S.att[s.id]).filter(v => v).length, 0), pr = sessWithAtt.reduce((a, s) => a + Object.values(S.att[s.id]).filter(v => v === "P").length, 0); if (tot && pr / tot < 0.7) out.push(`الحضور ${Math.round(pr / tot * 100)}%: اسأل عن الأسباب قبل تغيير الحمل.`); }
@@ -775,7 +775,7 @@ function answer(q) {
     const p = plan(); const w = p ? Math.round((diffD(p.start, p.end) + 1) / 7) : null; let miss = []; if (!w) miss.push("طول الموسم بالأسابيع (افترضت 36)"); const W = w || 36; const per = p ? p.perWeek : 3; const prep = Math.max(2, Math.round(W * 0.2)), trans = W >= 20 ? 3 : 0, comp = W - prep - trans;
     return `هيكل ابتدائي لموسم ${W} أسبوعًا و ${per} وحدات أسبوعيًا:<br>• إعداد: ${prep} أسابيع (أساس بدني ومهاري بتدرج)<br>• منافسة: ${comp} أسبوعًا بدورات 3-4 أسابيع ويمكن تضمين أسبوع استشفاء عند ظهور تعب<br>• انتقال: ${trans} أسابيع<br><b>افتراضاتي:</b> النسب عامة وليست نموذجًا مؤكدًا. ${miss.length ? "<b>معلومات ناقصة:</b> " + miss.join("، ") + "، الفئة العمرية، عدد المباريات الأسبوعية، الإجازات." : "الفئة العمرية والمباريات الأسبوعية تغيّر التقسيم."} ${p ? "" : "أنشئ الخطة السنوية ليحسب التطبيق بتواريخك."}`;
   }
-  if (/مثال/.test(ql)) return "مثال تعليمي: فريق ناشئين 12 سنة، مباراة السبت. الأحد استشفاء 40د RPE 3. الثلاثاء 75د RPE 6 مع ألعاب مصغرة (450 AU). الخميس 50د RPE 4 تخفيف (200 AU). مجموع الأسبوع ≈ 120 + 450 + 200 + مباراة. هذا مثال لتوضيح الفكرة وليس برنامجًا جاهزًا.";
+  if (/مثال/.test(ql)) return "مثال تعليمي: فريق ناشئين 12 سنة، مباراة السبت. الأحد استشفاء 40د جهد 3. الثلاثاء 75د جهد 6 مع ألعاب مصغرة (450 وحدة حمل). الخميس 50د جهد 4 تخفيف (200 وحدة حمل). مجموع الأسبوع ≈ 120 + 450 + 200 + مباراة. هذا مثال لتوضيح الفكرة وليس برنامجًا جاهزًا.";
   /* knowledge base search */
   const words = ql.replace(/[؟?]/g, "").split(/\s+/).filter(w => w.length > 2 && !["اشرح", "ما", "هو", "هي", "عن", "لي", "مبدأ"].includes(w));
   let best = null, bs = 0; LEVELS.forEach(l => l.lessons.forEach(x => { const hay = (x.title + " " + x.body.join(" ")).toLowerCase(); let sc = 0; words.forEach(w => { if (hay.includes(w)) sc++; if (x.title.toLowerCase().includes(w)) sc += 2; }); if (sc > bs) { bs = sc; best = x; } }));
@@ -821,7 +821,7 @@ function vSettings() {
   return `<div class="card muted small">التصميم الليلي ثابت (خلفية داكنة).</div>
   <div class="card"><h3>النسخ الاحتياطي</h3><div class="row wrap"><button class="btn" data-act="exportAll">تصدير نسخة JSON</button><label class="btn ghost">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="muted small">البيانات محفوظة على جهازك فقط (التخزين المحلي). امسح بيانات المتصفح أو التطبيق يحذفها، لذلك صدّر نسخة بانتظام.</div></div>
   <div class="card"><button class="btn danger" data-act="wipe">حذف كل البيانات</button></div>
-  <div class="card muted small">SPORTS TRAINING PLANNER & PERIODIZATION PRO · إصدار 2.0 · يعمل دون اتصال بعد التحميل الأول.</div>`;
+  <div class="card muted small">مخطط التدريب الرياضي · إصدار 2.2 · يعمل دون اتصال بعد التحميل الأول.</div>`;
 }
 afterRender.settings = () => {
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || o.v !== 1) throw 0; S = Object.assign(blank(), o); save(); applyTheme(); toast("تم الاستيراد"); location.hash = "#home"; go(); } catch (er) { toast("ملف غير صالح"); } }; r.readAsText(f); };
@@ -895,7 +895,7 @@ const actions = {
   newCustomEx: () => dlg(`<label>الاسم<input name="n"></label><label>التصنيف<select name="c">${opt(CATS.map(c => [c, c]), CATS[0])}</select></label><label>الهدف<input name="g"></label><label>الفئة العمرية<input name="a"></label><label>الأدوات<input name="e"></label><label>المساحة<input name="ar"></label><label>العدد<input name="nn"></label><label>الزمن (د)<input type="number" name="m" value="10"></label><label>التنظيم<textarea name="o"></textarea></label><label>خطوات الأداء (سطر لكل خطوة)<textarea name="s"></textarea></label><label>الأخطاء الشائعة (سطر لكل خطأ)<textarea name="er"></textarea></label><label>التدرج<input name="p"></label><label>تسهيل<input name="ea"></label><label>تصعيب<input name="h"></label><label>رابط فيديو (اختياري)<input name="v"></label>`, d => { const n = formVal(d, "n").trim(); if (!n) { toast("الاسم مطلوب"); return false; } S.customEx.push({ id: "c" + uid(), cat: formVal(d, "c"), name: n, goal: formVal(d, "g"), ages: formVal(d, "a") || "-", equip: formVal(d, "e"), area: formVal(d, "ar"), n: formVal(d, "nn"), min: num(formVal(d, "m")) || 10, org: formVal(d, "o"), steps: formVal(d, "s").split("\n").filter(Boolean), errs: formVal(d, "er").split("\n").filter(Boolean), prog: formVal(d, "p"), easy: formVal(d, "ea"), hard: formVal(d, "h"), video: formVal(d, "v"), rpe: 5 }); save(); rerender(); }),
   delCustomEx: (e, id) => { S.customEx = S.customEx.filter(x => x.id !== id); save(); rerender(); },
   /* loads */
-  addLoad: () => { const m = num($("#lm").value), r = $("#lr").value; if (!m || r === "") return toast("أدخل المدة والـ RPE"); S.loads.push({ id: uid(), teamId: tid(), date: $("#ld").value, sessionId: $("#ls").value, playerId: null, min: m, rpe: num(r) }); save(); rerender(); toast("سُجل: " + sRPE(m, r) + " AU"); },
+  addLoad: () => { const m = num($("#lm").value), r = $("#lr").value; if (!m || r === "") return toast("أدخل المدة والجهد المدرك"); S.loads.push({ id: uid(), teamId: tid(), date: $("#ld").value, sessionId: $("#ls").value, playerId: null, min: m, rpe: num(r) }); save(); rerender(); toast("سُجل: " + sRPE(m, r) + " AU"); },
   addPlayerLoads: () => { const m = num($("#lm").value); let n = 0; document.querySelectorAll(".prpe").forEach(i => { if (i.value !== "") { S.loads.push({ id: uid(), teamId: tid(), date: $("#ld").value, sessionId: $("#ls").value, playerId: i.dataset.p, min: m, rpe: num(i.value) }); n++; } }); save(); rerender(); toast(n + " تسجيل"); },
   delLoad: (e, id) => { S.loads = S.loads.filter(l => l.id !== id); save(); rerender(); },
   /* players */
