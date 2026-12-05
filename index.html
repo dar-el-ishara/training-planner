@@ -234,7 +234,9 @@ const KEY = "stpp.v1";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
-const num = v => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : 0; };
+const AR2L = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","٫":"."};
+const toLatin = s => String(s).replace(/[٠-٩٫]/g, c => AR2L[c] || c);
+const num = v => { const n = parseFloat(toLatin(v).replace(",", ".")); return isFinite(n) ? n : 0; };
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const normDigits = s => String(s).replace(/[٠-٩]/g, d => AR.indexOf(d));
 
@@ -250,7 +252,22 @@ const fmt = s => { if (!s) return ""; const d = pd(s); return `${DAYNAMES[dowSat
 
 const AR_D="٠١٢٣٤٥٦٧٨٩";
 function arNum(x){ return String(x).replace(/[0-9]/g, d => AR_D[+d]); }
-function fixDates(){ document.querySelectorAll("input[type=date]").forEach(i => { i.lang = "ar-EG"; i.dir = "rtl"; }); }
+function fixDates(){ document.querySelectorAll("input[type=date]").forEach(i => {
+  i.lang = "ar-EG"; i.dir = "rtl";
+  if (!i.dataset.arDate) { i.dataset.arDate = "1"; const s = document.createElement("div"); s.className = "muted small ardate"; i.insertAdjacentElement("afterend", s); i.addEventListener("change", () => { s.textContent = i.value ? fmt(i.value) : ""; }); }
+  const s = i.nextElementSibling; if (s && s.classList.contains("ardate")) s.textContent = i.value ? fmt(i.value) : "";
+}); }
+function arifyInputs(root){
+  if (!root) return;
+  root.querySelectorAll('input[type="number"]').forEach(inp => {
+    if (inp.dataset.arified) return;
+    inp.dataset.arified = "1";
+    inp.type = "text"; inp.setAttribute("inputmode", "decimal"); inp.dir = "ltr"; inp.style.textAlign = "center";
+    if (/^[0-9.]+$/.test(inp.value)) inp.value = arNum(inp.value);
+    inp.addEventListener("input", () => { const p = inp.selectionStart; inp.value = inp.value.replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]); if (p != null) { try { inp.setSelectionRange(p, p); } catch (e) {} } });
+  });
+}
+function ageWord(s){ const m = {"10":"عشر","11":"أحد عشر","12":"اثني عشر","13":"ثلاثة عشر","14":"أربعة عشر","15":"خمسة عشر","16":"ستة عشر","17":"سبعة عشر","18":"ثمانية عشر","19":"تسعة عشر"}; return String(s||"").replace(/\b(1[0-9])\b/g, (x) => m[x] ? m[x] : x).replace(/([٠-٩]+)/g, (x) => { const l = toLatin(x); return m[l] ? m[l] : x; }); }
 function daysWord(n){ const w = ["اليوم","باقي يوم واحد","باقي يومان","باقي ثلاثة أيام","باقي أربعة أيام","باقي خمسة أيام","باقي ستة أيام","باقي سبعة أيام","باقي ثمانية أيام","باقي تسعة أيام","باقي عشرة أيام"]; return n >= 0 && n <= 10 ? w[n] : (n > 10 ? "باقي " + n + " يومًا" : "مضى " + (-n) + " يوم"); }
 function arDigits(root){
   if (!root) return;
@@ -376,7 +393,7 @@ function go() {
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + route));
   $("#menu").classList.remove("open"); window.scrollTo(0, 0);
   const af = ROUTES[route][2]; if (typeof afterRender[route] === "function") afterRender[route]();
-  arDigits($("#main")); arDigits($("#title")); fixDates();
+  arDigits($("#main")); arDigits($("#title")); fixDates(); arifyInputs(document);
   artLazy();
 }
 const afterRender = {};
@@ -418,7 +435,7 @@ function vHome() {
   const cards = [["academy", "الأكاديمية التعليمية", "5 مستويات ودروس واختبارات"], ["annual", "الخطة السنوية", "موسم كامل وكتل قابلة للتعديل"], ["meso", "الدورة المتوسطة", "تصميم عدة أسابيع"], ["micro", "الدورة الصغرى", "الأسبوع التدريبي ونماذجه"], ["session", "مصمم الوحدة", "بناء الحصة بحساب الزمن"], ["library", "مكتبة التمارين", "تمارين قابلة للإضافة للوحدات"], ["load", "إدارة الأحمال", "حمل الوحدة ومخططات"], ["players", "متابعة اللاعبين", "حضور وتعب ونوم وألم"], ["calendar", "تقويم المباريات", "مباريات وراحة وسفر"], ["sim", "المحاكي", "7 حالات عملية"], ["reports", "التقارير", "تقارير وطباعة"], ["assistant", "مساعد التخطيط", "قاعدة معرفة وأدوات محلية"], ["football", "تخطيط كرة القدم", "مكونات وحدات نموذجية"], ["youth", "البراعم والناشئين", "قوالب حسب المرحلة"], ["refs", "المراجع", "مصادر موثقة وتاريخ المراجعة"]];
   const done = Object.keys(S.done).length, totalL = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
   return `${S.demo ? `<div class="card warn">الفريق المعروض الآن <b>فريق نموذجي</b> كامل (لاعبون، خطة، وحدات، أحمال، اختبارات) لتجربة كل قسم. عدّله كما تريد، أو <button class="btn sm ghost" data-act="clearDemo">امسحه وابدأ بفريقي</button></div>` : ""}${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
-  <div class="card"><b>${t ? esc(t.name) : "بدون فريق"}</b>${t ? ` <span class="muted">(${esc(t.age || "")})</span>` : ""}
+  <div class="card"><b>${t ? esc(ageWord(t.name)) : "بدون فريق"}</b>${t ? ` <span class="muted">(${esc(ageWord(t.age || ""))})</span>` : ""}
    <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div><div><b>${done ? done + " من " + totalL : "لا يوجد"}</b>دروس مكتملة</div></div>
    ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (${daysWord(diffD(today(), nm.date))})</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
   <div class="grid">${cards.map(c => `<a class="tile" href="#${c[0]}">${ico(c[0])}<div><b>${c[1]}</b><span>${c[2]}</span></div></a>`).join("")}</div>`;
