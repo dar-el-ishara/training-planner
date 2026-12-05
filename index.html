@@ -677,8 +677,8 @@ afterRender.players = () => {
 
 /* ---------- Calendar ---------- */
 let calM = null;
-const ICOB = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4l4.3 3.1-1.6 5.1H9.3l-1.6-5.1z"/></svg>';
-const ICOS = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="13.6" r="6.6"/><path d="M12 13.6V10"/><path d="M9.4 3.6h5.2"/><path d="M12 3.6v3.4"/></svg>';
+const ICOB = '<svg class="ic" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4l4.3 3.1-1.6 5.1H9.3l-1.6-5.1z"/></svg>';
+const ICOS = '<svg class="ic" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="13.6" r="6.6"/><path d="M12 13.6V10"/><path d="M9.4 3.6h5.2"/><path d="M12 3.6v3.4"/></svg>';
 function vCalendar() {
   if (!team()) return needTeam(); if (!calM) { const d = new Date(); calM = [d.getFullYear(), d.getMonth()]; }
   const [y, m] = calM; const first = new Date(y, m, 1), nd = new Date(y, m + 1, 0).getDate(); const off = (first.getDay() + 1) % 7;
