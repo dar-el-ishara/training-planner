@@ -47,7 +47,7 @@ main{padding:10px;max-width:900px;margin:auto;padding-bottom:90px}
 .btn.sm{padding:6px 12px;min-height:36px;font-size:.8rem}
 .btn.ghost{background:transparent;color:var(--h);border:1px solid var(--h)}
 .btn.danger{background:var(--bad)}
-input,select,textarea{font:inherit;font-size:.9rem;padding:10px;border:1px solid var(--b);border-radius:10px;background:var(--c);color:var(--t);min-height:44px;max-width:100%}
+input,select,textarea{font-size:1.05rem;font:inherit;font-size:.9rem;padding:10px;border:1px solid var(--b);border-radius:10px;background:var(--c);color:var(--t);min-height:44px;max-width:100%}
 textarea{width:100%;min-height:90px}
 label{display:block;margin:8px 0;font-size:.85rem;color:var(--m)}
 label input,label select,label textarea{display:block;width:100%;margin-top:4px;color:var(--t)}
@@ -85,7 +85,7 @@ table.t input,table.t select{width:100%;min-width:64px;padding:6px;min-height:36
 .ev.b,.ev.break{background:#5d5a54;color:#fff}
 .mrow{background:rgba(200,16,46,.08)}
 .ex{border:1px dashed var(--b);border-radius:12px;padding:10px;margin:10px 0}
-.big{font-size:1.15rem;font-weight:700}
+.big{font-size:1.3rem;font-weight:700;line-height:1.6;letter-spacing:.5px}
 .chat{min-height:120px}
 .msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:92%}
 .msg.u{background:var(--h);color:#fff;margin-right:0;margin-left:auto}
