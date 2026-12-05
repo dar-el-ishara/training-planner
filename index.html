@@ -457,7 +457,7 @@ function vHome() {
   const done = Object.keys(S.done).length, totalL = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
   return `${S.demo ? `<div class="card warn">الفريق المعروض الآن <b>فريق نموذجي</b> كامل (لاعبون، خطة، وحدات، أحمال، اختبارات) لتجربة كل قسم. عدّله كما تريد.<div style="margin-top:10px"><button class="btn sm ghost" data-act="clearDemo">امسحه وابدأ بفريقي</button></div></div>` : ""}${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
   <div class="card"><b>${t ? esc(ageWord(t.name)) : "بدون فريق"}</b>
-   <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div><div><b>${done ? done + " من " + totalL : "٠"}</b>دروس مكتملة</div></div>
+   <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div>${done ? `<div><b>${done} من ${totalL}</b>دروس مكتملة</div>` : ""}</div>
    ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (${daysWord(diffD(today(), nm.date))})</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
   <div class="grid">${cards.map(c => `<a class="tile" href="#${c[0]}">${ico(c[0])}<div><b>${c[1]}</b><span>${c[2]}</span></div></a>`).join("")}</div>`;
 }
