@@ -1,63 +1,6 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1020"><title>مخطط التدريب الرياضي</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><style>:root{--bg:#0f1626;--c:#18233a;--t:#eef1f7;--m:#9fb0c8;--p:#ffa726;--b:#2a3a57;--ok:#64b5f6;--bad:#ef5350;--h:#ef5350;--btn:#e65100}
-body.dark{--bg:#0f1626}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.65 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif}
-header{position:sticky;top:0;z-index:20;background:var(--p);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px}
-#ht{flex:1;min-width:0}header h1{font-size:16px;margin:0}#brand{font-size:9.5px;line-height:1.1;color:#8d99b3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header select{max-width:110px;border-radius:6px;padding:4px;font-size:13px}
-#mbtn{background:none;border:0;color:#fff;font-size:24px;padding:0 6px}
-#menu{display:none;background:var(--c);border-bottom:1px solid var(--b);padding:6px;position:sticky;top:46px;z-index:19;max-height:70vh;overflow:auto}
-#menu.open{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-#nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--t);text-decoration:none;font-size:14px}#nav a.on{background:var(--p);color:#fff}#nav{display:contents}
-main{padding:10px;max-width:900px;margin:auto;padding-bottom:70px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin:10px 0}
-.card h2,.card h3{margin:.2em 0 .5em}.card.warn{border-color:#f9a825;background:rgba(249,168,37,.12)}
-.note{background:rgba(21,101,192,.09);border-right:4px solid var(--p);padding:8px 10px;border-radius:6px;margin:8px 0}.note.ok{background:rgba(13,71,161,.1);border-color:var(--ok)}.note.bad{background:rgba(198,40,40,.1);border-color:var(--bad)}
-.muted{color:var(--m)}.small{font-size:12.5px}.ok{color:var(--ok)}.bad{color:var(--bad)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;text-decoration:none;color:var(--t);display:block}.tile span{display:block;color:var(--m);font-size:12.5px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.row.end{justify-content:flex-end}.row.wrap{flex-wrap:wrap}.line{padding:6px 0;border-bottom:1px solid var(--b);color:var(--t);text-decoration:none;display:flex;justify-content:space-between;gap:8px}
-.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}.btn.sm{padding:5px 10px;font-size:13px}.btn.ghost{background:transparent;color:var(--p);border:1px solid var(--p)}.btn.danger{background:var(--bad)}
-input,select,textarea{font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);max-width:100%}textarea{width:100%}label{display:block;margin:6px 0;font-size:13.5px}label input,label select,label textarea{display:block;width:100%;margin-top:2px}
-label.chk{display:inline-flex;gap:4px;align-items:center;margin:2px 6px 2px 0}label.chk input,.opt input{width:auto;display:inline}.opt{display:block}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.mini{width:70px!important;padding:4px}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.stats>div{flex:1;min-width:80px;text-align:center;background:var(--bg);border-radius:8px;padding:6px;font-size:12px}.stats b{display:block;font-size:20px}
-.chip{display:inline-block;background:rgba(21,101,192,.12);color:var(--p);border-radius:99px;padding:2px 10px;font-size:12.5px}
-.tscroll{overflow-x:auto}table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th,table.t td{border:1px solid var(--b);padding:5px;text-align:right;vertical-align:top}table.t th{background:var(--bg)}table.t input,table.t select{width:100%;min-width:60px;padding:4px}
-.chart{overflow-x:auto}.legend{font-size:12px;display:flex;gap:10px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;margin-left:4px;border-radius:2px}
-.tl{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-top:8px;direction:rtl}.seg{color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
-.tlm{position:relative;height:10px}.tlm i{position:absolute;top:2px;width:6px;height:6px;border-radius:50%;background:#000}body.dark .tlm i{background:#fff}.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.ch{font-size:11px;text-align:center;color:var(--m)}.cd{min-height:62px;border:1px solid var(--b);border-radius:6px;padding:2px;font-size:11px;cursor:pointer;overflow:hidden}.cd.tod{border-color:var(--p);border-width:2px}.cd.empty{border:0}.cd b{display:block}
-.ev{display:block;border-radius:4px;padding:0 2px;margin-top:1px;font-size:10px;white-space:nowrap;overflow:hidden}.ev.m{background:#c62828;color:#fff}.ev.t{background:#2e7d32;color:#fff}.ev.r,.ev.rest{background:#90a4ae;color:#fff}.ev.travel{background:#6a1b9a;color:#fff}.ev.b,.ev.break{background:#757575;color:#fff}
-.mrow{background:rgba(198,40,40,.1)}.ex{border:1px dashed var(--b);border-radius:8px;padding:8px;margin:8px 0}.big{font-size:18px;font-weight:700}
-.chat{min-height:120px}.msg{padding:8px 10px;border-radius:10px;margin:6px 0;max-width:92%}.msg.u{background:var(--p);color:#fff;margin-right:0;margin-left:auto}.msg.a{background:var(--bg)}
-dialog{border:0;border-radius:14px;padding:0;max-width:94vw;width:480px;background:var(--c);color:var(--t)}dialog::backdrop{background:rgba(0,0,0,.5)}.dlgbox{padding:14px;max-height:85vh;overflow:auto}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}#toast.show{opacity:1}
-.flagcard{border-color:#f9a825}.onlyprint{display:none}a{color:var(--p)}details summary{cursor:pointer;color:var(--p)}
-@media print{header,#menu,.noprint,.btn,#toast{display:none!important}body{background:#fff;color:#000}.card{border:1px solid #bbb;break-inside:avoid}.onlyprint{display:block;white-space:pre-wrap}}
-
-header{background:#0a1020!important;border-bottom:2px solid var(--btn)}header h1{color:var(--h)}header select{background:var(--c);color:var(--t);border:1px solid var(--b)}
-#mbtn{color:var(--p)}
-.card h2,.card h3,main h2,main h3{color:var(--h)}
-#nav a.on{background:var(--btn);color:#fff}
-.btn{background:var(--btn)!important;color:#fff}.btn.ghost{background:transparent!important;color:var(--p);border:1px solid var(--p)}.btn.danger{background:#b71c1c!important}
-.msg.u{background:var(--btn)}
-.note{background:rgba(255,167,38,.1);border-color:var(--p)}.note.ok{background:rgba(100,181,246,.1)}.note.bad{background:rgba(239,83,80,.12)}
-.chip{background:rgba(255,167,38,.15)}
-.ev.t{background:#1e5aa8}.ev.m{background:#c62828}
-.tlm i{background:#fff}
-.tile{display:flex;gap:10px;align-items:center}.tile svg{flex:0 0 34px;width:34px;height:34px;stroke:var(--p);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile div{min-width:0}.tile b{color:var(--t)}
-.card.warn,.flagcard{background:rgba(255,167,38,.1)}
-@media print{body{background:#fff;color:#000}.card h2,.card h3{color:#b71c1c}}
-
-.fig{background:#111a2e;border-radius:8px;padding:8px;margin:8px 0}.fig svg{width:100%;height:auto}
-
-.stps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:8px 0}.stp{position:relative;background:#141c33;border:1px solid #2a3556;border-radius:10px;padding:6px}.stp .art{width:100%;height:auto;display:block}.stp .sn{position:absolute;top:6px;right:6px;background:#ef5350;color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-weight:700;font-size:14px}.stp .st{padding:6px 4px 2px;font-size:14px}
-
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--gr);vertical-align:middle;margin-inline-end:7px}
-.dot.on{background:var(--btn);border-color:var(--btn)}
-.mday{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--btn);vertical-align:middle;margin-inline-start:4px}
-</style></head><body>
-<header><button id="mbtn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 5.5h16"/><path d="M3 11h16"/><path d="M3 16.5h16"/></g></svg></button><div id="ht"><h1 id="title">الرئيسية</h1><div id="brand">مخطط التدريب الرياضي</div></div><select id="tsel" aria-label="الفريق النشط"></select></header>
-<div id="menu"><nav id="nav"></nav></div><main id="main"></main><dialog id="dlg"></dialog><div id="toast"></div>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1020"><title>مخطط التدريب الرياضي</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><button id="bbtn" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div id="ht"><h1 id="title">الرئيسية</h1><div id="brand">مخطط التدريب الرياضي</div></div><button id="hbtn" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M6 10v9h12v-9"/></svg></button><button id="mbtn" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button></header>
+<div id="menu"><select id="tsel" aria-label="الفريق النشط"></select><nav id="nav"></nav></div><main id="main"></main><dialog id="dlg"></dialog><div id="toast"></div>
 <script>/* ===== Static knowledge data. Citations are limited to papers whose titles/venues were checked against PubMed/DOI on 2026-12-03. ===== */
 const REVIEWED = "2026-12-03";
 const REFS = {
@@ -303,7 +246,22 @@ const diffD = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
 const today = () => fd(new Date());
 const dowSat = s => (pd(s).getDay() + 1) % 7; /* Sat=0 ... Fri=6 */
 const weekStart = s => addD(s, -dowSat(s));
-const fmt = s => { if (!s) return ""; const d = pd(s); return `${DAYNAMES[dowSat(s)]} ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
+const fmt = s => { if (!s) return ""; const d = pd(s); return `${DAYNAMES[dowSat(s)]} ${arNum(d.getDate())} ${MONTHS[d.getMonth()]} ${arNum(d.getFullYear())}`; };
+
+const AR_D="٠١٢٣٤٥٦٧٨٩";
+function arNum(x){ return String(x).replace(/[0-9]/g, d => AR_D[+d]); }
+function fixDates(){ document.querySelectorAll("input[type=date]").forEach(i => { i.lang = "ar-EG"; i.dir = "rtl"; }); }
+function arDigits(root){
+  if (!root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode(n){
+    const p = n.parentNode; if (!p) return NodeFilter.FILTER_REJECT;
+    const t = (p.tagName||"").toUpperCase();
+    if (["SCRIPT","STYLE","INPUT","TEXTAREA","OPTION"].includes(t)) return NodeFilter.FILTER_REJECT;
+    return /[0-9]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+  }});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => { n.nodeValue = arNum(n.nodeValue); });
+}
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
 /* ---------- state ---------- */
@@ -323,6 +281,9 @@ function seedDemo() {
     Object.values(d.plans).forEach(p => { p.start = sh(p.start); p.end = sh(p.end); (p.blocks || []).forEach(b => { b.start = sh(b.start); b.end = sh(b.end); }); });
     ["matches", "events", "sessions", "loads", "well", "tests"].forEach(k => (d[k] || []).forEach(o => { if (o.date) o.date = sh(o.date); }));
     const days = {}; Object.entries(d.days || {}).forEach(([k, v]) => { const [t, dt] = k.split("|"); days[t + "|" + sh(dt)] = v; }); d.days = days;
+    const t0 = today();
+    const up = (d.matches || []).filter(m => m.date >= t0).sort((x, y) => x.date < y.date ? -1 : 1)[0];
+    if (up && up.date === t0) up.date = addD(t0, 3);
     S = Object.assign(blank(), d); S.demo = true; save();
   } catch (e) { S = blank(); }
 }
@@ -414,6 +375,7 @@ function go() {
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + route));
   $("#menu").classList.remove("open"); window.scrollTo(0, 0);
   const af = ROUTES[route][2]; if (typeof afterRender[route] === "function") afterRender[route]();
+  arDigits($("#main")); arDigits($("#title")); fixDates();
   artLazy();
 }
 const afterRender = {};
@@ -428,7 +390,7 @@ function artLazy() {
   _artIO = new IntersectionObserver(es => es.forEach(e => { const s = e.target; try { e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations(); } catch (err) {} }), { rootMargin: "150px" });
   svgs.forEach(s => _artIO.observe(s));
 }
-function rerender() { const y = window.scrollY; $("#main").innerHTML = ROUTES[route][1](); if (typeof afterRender[route] === "function") afterRender[route](); window.scrollTo(0, y); artLazy(); }
+function rerender() { const y = window.scrollY; $("#main").innerHTML = ROUTES[route][1](); if (typeof afterRender[route] === "function") afterRender[route](); window.scrollTo(0, y); arDigits($("#main")); artLazy(); }
 
 /* ---------- Home ---------- */
 const ICONS = {
@@ -454,7 +416,7 @@ function vHome() {
   const t = team(); const nm = tmatches().filter(m => m.date >= today())[0];
   const cards = [["academy", "الأكاديمية التعليمية", "5 مستويات ودروس واختبارات"], ["annual", "الخطة السنوية", "موسم كامل وكتل قابلة للتعديل"], ["meso", "الدورة المتوسطة", "تصميم عدة أسابيع"], ["micro", "الدورة الصغرى", "الأسبوع التدريبي ونماذجه"], ["session", "مصمم الوحدة", "بناء الحصة بحساب الزمن"], ["library", "مكتبة التمارين", "تمارين قابلة للإضافة للوحدات"], ["load", "إدارة الأحمال", "حمل الوحدة ومخططات"], ["players", "متابعة اللاعبين", "حضور وتعب ونوم وألم"], ["calendar", "تقويم المباريات", "مباريات وراحة وسفر"], ["sim", "المحاكي", "7 حالات عملية"], ["reports", "التقارير", "تقارير وطباعة"], ["assistant", "مساعد التخطيط", "قاعدة معرفة وأدوات محلية"], ["football", "تخطيط كرة القدم", "مكونات وحدات نموذجية"], ["youth", "البراعم والناشئين", "قوالب حسب المرحلة"], ["refs", "المراجع", "مصادر موثقة وتاريخ المراجعة"]];
   const done = Object.keys(S.done).length, totalL = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
-  return `${S.demo ? `<div class="card warn">الفريق المعروض الآن <b>فريق نموذجي</b> ببياناته الكاملة (لاعبون، خطة سنوية، وحدات، أحمال، مباريات، اختبارات) لتجربة كل قسم. عدّله كما تريد، أو <button class="btn sm ghost" data-act="clearDemo">امسحه وابدأ بفريقي</button></div>` : ""}${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
+  return `${S.demo ? `<div class="card warn">الفريق المعروض الآن <b>فريق نموذجي</b> كامل (لاعبون، خطة، وحدات، أحمال، اختبارات) لتجربة كل قسم. عدّله كما تريد، أو <button class="btn sm ghost" data-act="clearDemo">امسحه وابدأ بفريقي</button></div>` : ""}${team() ? "" : `<div class="card warn">ابدأ بإنشاء فريق من صفحة <a href="#teams">الفرق</a>، ثم أنشئ الخطة السنوية.</div>`}
   <div class="card"><b>${t ? esc(t.name) : "بدون فريق"}</b>${t ? ` <span class="muted">(${esc(t.age || "")})</span>` : ""}
    <div class="stats"><div><b>${tplayers().length}</b>لاعب</div><div><b>${tsessions().length}</b>وحدة</div><div><b>${tmatches().length}</b>مباراة</div><div><b>${done}/${totalL}</b>دروس</div></div>
    ${nm ? `<div class="chip">المباراة القادمة: ${fmt(nm.date)} ${nm.opp ? "ضد " + esc(nm.opp) : ""} (بعد ${diffD(today(), nm.date)} يوم)</div>` : `<div class="muted">لا توجد مباراة قادمة مسجلة.</div>`}</div>
@@ -630,7 +592,7 @@ function vLoad() {
   const wk = {}; teamLoads().forEach(l => { const w = weekStart(l.date); wk[w] = (wk[w] || 0) + sRPE(l.min, l.rpe); });
   const wks = Object.keys(wk).sort(); const items = wks.map(w => ({ l: fmt(w).split(" ")[1].slice(0, 5), v: weeklyPlanned(w), v2: wk[w] }));
   const rows = wks.map((w, i) => { const prev = i ? wk[wks[i - 1]] : 0; return `<tr><td>${fmt(w)}</td><td>${weeklyPlanned(w)}</td><td>${wk[w]}</td><td>${prev ? Math.round((wk[w] - prev) / prev * 100) + "%" : "-"}</td></tr>`; }).join("");
-  return `<div class="card"><h3>حاسبة حمل الوحدة (Session RPE)</h3><div class="row"><label>المدة (د)<input id="cm" type="number" value="${mn}" class="mini"></label><label>الجهد المدرك (0-10)<input id="cr" type="number" step="0.5" value="${r}" class="mini"></label></div><div class="big" id="cres">${mn} × ${r} = ${mn * r} وحدة حمل</div>
+  return `<div class="card"><h3>حاسبة حمل الوحدة (مقياس الجهد المدرك)</h3><div class="row"><label>المدة (د)<input id="cm" type="number" value="${mn}" class="mini"></label><label>الجهد المدرك (0-10)<input id="cr" type="number" step="0.5" value="${r}" class="mini"></label></div><div class="big" id="cres">${mn} × ${r} = ${mn * r} وحدة حمل</div>
    <div class="note">الطريقة: الحمل = مدة الوحدة بالدقائق × تقييم الجهد المدرك للوحدة. مثال: 90 × 6 = 540. هذه القيمة مؤشر متابعة، وليست تشخيصًا للإجهاد ولا وسيلة منفردة للتنبؤ بالإصابة. لا يعرض التطبيق ACWR لهذا السبب (<a href="#academy/l2-4">لماذا؟</a>).</div></div>
   <div class="card"><h3>تسجيل حمل وحدة</h3><div class="fgrid"><label>التاريخ<input type="date" id="ld" value="${today()}"></label><label>الوحدة (اختياري)<select id="ls">${opt([["", "-"], ...sl.map(s => [s.id, s.date + " " + (s.title || "")])], "")}</select></label><label>المدة (د)<input type="number" id="lm" value="90"></label><label>الجهد المدرك للفريق (0-10)<input type="number" step="0.5" id="lr"></label></div><div class="row"><button class="btn" data-act="addLoad">تسجيل حمل الفريق</button></div>
   ${tplayers().length ? `<hr><div class="muted">أو سجل الجهد المدرك لكل لاعب (اختياري):</div><div class="tscroll"><table class="t">${tplayers().map(p => `<tr><td>${esc(p.name)}</td><td><input class="mini prpe" data-p="${p.id}" type="number" step="0.5" min="0" max="10"></td></tr>`).join("")}</table></div><button class="btn sm" data-act="addPlayerLoads">تسجيل RPE اللاعبين (بالتاريخ والمدة أعلاه)</button>` : ""}</div>
@@ -838,7 +800,7 @@ function vSettings() {
   return `<div class="card muted small">التصميم الليلي ثابت (خلفية داكنة).</div>
   <div class="card"><h3>النسخ الاحتياطي</h3><div class="row wrap"><button class="btn" data-act="exportAll">تصدير نسخة JSON</button><label class="btn ghost">استيراد نسخة<input type="file" id="imp" accept=".json,application/json" hidden></label></div><div class="muted small">البيانات محفوظة على جهازك فقط (التخزين المحلي). امسح بيانات المتصفح أو التطبيق يحذفها، لذلك صدّر نسخة بانتظام.</div></div>
   <div class="card"><button class="btn danger" data-act="wipe">حذف كل البيانات</button></div>
-  <div class="card muted small">مخطط التدريب الرياضي · إصدار 2.3 · يعمل دون اتصال بعد التحميل الأول.</div>`;
+  <div class="card muted small">مخطط التدريب الرياضي · إصدار 2.4 · يعمل دون اتصال بعد التحميل الأول.</div>`;
 }
 afterRender.settings = () => {
   $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(r.result); if (!o || o.v !== 1) throw 0; S = Object.assign(blank(), o); save(); applyTheme(); toast("تم الاستيراد"); location.hash = "#home"; go(); } catch (er) { toast("ملف غير صالح"); } }; r.readAsText(f); };
@@ -955,6 +917,8 @@ function boot() {
   const nav = $("#nav"); nav.innerHTML = Object.entries(ROUTES).map(([k, v]) => `<a href="#${k}">${v[0]}</a>`).join("");
   const sel = $("#tsel"); const fill = () => { sel.innerHTML = S.teams.length ? opt(S.teams.map(t => [t.id, t.name]), S.active) : "<option>لا فريق</option>"; }; fill(); sel.onchange = () => { S.active = sel.value; save(); curSession = null; go(); }; window.fillTeams = fill;
   $("#mbtn").onclick = () => $("#menu").classList.toggle("open");
+  $("#hbtn").onclick = () => { location.hash = "#home"; };
+  $("#bbtn").onclick = () => { if (history.length > 1) history.back(); else location.hash = "#home"; };
   if (!S.active && S.teams[0]) S.active = S.teams[0].id;
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => { });
   go();
