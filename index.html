@@ -271,6 +271,7 @@ function showIntro() {
   const dx = $("#dx"); if (dx) dx.remove();
 }
 function fixDates(){ document.querySelectorAll("input[type=date]").forEach(i => {
+  if (i.dataset.darified) return;
   i.lang = "ar-EG"; i.dir = "rtl";
   if (!i.dataset.arDate) { i.dataset.arDate = "1"; const s = document.createElement("div"); s.className = "muted small ardate"; i.insertAdjacentElement("afterend", s); i.addEventListener("change", () => { s.textContent = i.value ? fmt(i.value) : ""; }); }
   const s = i.nextElementSibling; if (s && s.classList.contains("ardate")) s.textContent = i.value ? fmt(i.value) : "";
@@ -297,6 +298,7 @@ function arifyInputs(root){
     if (inp.dataset.darified) return;
     inp.dataset.darified = "1";
     inp.style.display = "none";
+    const nx = inp.nextElementSibling; if (nx && nx.classList.contains("ardate")) nx.remove();
     const b = document.createElement("button");
     b.type = "button"; b.className = "dbtn";
     const setLbl = () => { b.textContent = inp.value ? fmt(inp.value) : "اختر التاريخ"; };
